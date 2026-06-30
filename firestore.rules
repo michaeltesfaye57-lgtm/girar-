@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /bookings/{document} {
+      // ── PUBLIC: anyone can CREATE a booking (no login required) ──
+      // But we validate fields server-side to prevent abuse / garbage writes.
+      allow create: if request.resource.data.keys().hasAll([
+                      'name', 'email', 'phone', 'date', 'guests'
+                    ])
+                    && request.resource.data.keys().hasOnly([
+                      'name', 'type', 'email', 'phone', 'date', 'guests', 'notes', 'status', 'timestamp'
+                    ])
+                    // name: non-empty string, max 200 chars
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() > 0
+                    && request.resource.data.name.size() <= 200
+                    // email: non-empty string, max 200 chars
+                    && request.resource.data.email is string
+                    && request.resource.data.email.size() > 0
+                    && request.resource.data.email.size() <= 200
+                    // phone: non-empty string, max 200 chars
+                    && request.resource.data.phone is string
+                    && request.resource.data.phone.size() > 0
+                    && request.resource.data.phone.size() <= 200
+                    // date: non-empty string, max 50 chars
+                    && request.resource.data.date is string
+                    && request.resource.data.date.size() > 0
+                    && request.resource.data.date.size() <= 50
+                    // guests: positive integer
+                    && request.resource.data.guests is int
+                    && request.resource.data.guests > 0
+                    // type: optional, but if present must be a known value
+                    && (!request.resource.data.keys().hasAll(['type'])
+                        || request.resource.data.type in ['corporate', 'family', 'individual', 'vip'])
+                    // notes: optional string, max 2000 chars
+                    && (!request.resource.data.keys().hasAll(['notes'])
+                        || (request.resource.data.notes is string
+                            && request.resource.data.notes.size() <= 2000))
+                    // status: must be 'Pending' on creation
+                    && request.resource.data.status == 'Pending'
+                    // timestamp: must be a server timestamp (set by client via FieldValue)
+                    && request.resource.data.timestamp == request.time;
+
+      // ── ADMIN ONLY: read, update, delete require authentication ──
+      allow read, update, delete: if request.auth != null;
+    }
+  }
+}

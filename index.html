@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIRAR IMPORT | Premium Imported Furniture & Electronics</title>
+    <meta name="description" content="Bringing Quality Products from Dubai, Turkey & Europe to Ethiopia. Premium furniture, electronics, and home goods.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0F172A',
+                            light: '#1E293B',
+                            dark: '#020617'
+                        },
+                        gold: {
+                            DEFAULT: '#C8A24F',
+                            light: '#D4B572',
+                            dark: '#A6833B'
+                        },
+                        charcoal: '#333333',
+                        offwhite: '#F8F9FA',
+                        cream: '#FAF8F4',
+                        emerald: '#0F9D58'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    boxShadow: {
+                        'premium': '0 10px 40px -10px rgba(15, 23, 42, 0.12)',
+                        'gold': '0 4px 24px -2px rgba(200, 162, 79, 0.45)',
+                        'card': '0 2px 12px rgba(15, 23, 42, 0.06)',
+                        'lift': '0 20px 60px -10px rgba(15, 23, 42, 0.18)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="js/translations.js"></script>
+    <script src="js/lang.js"></script>
+    <link rel="stylesheet" href="css/girar_home.css">
+</head>
+<body class="antialiased selection:bg-gold selection:text-white">
+
+    <!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+    <nav id="navbar" class="fixed w-full z-50 py-4 px-6 lg:px-12 bg-transparent text-white border-b border-white/10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-gold rounded-sm flex items-center justify-center transform group-hover:rotate-45 transition-transform duration-500">
+                    <span class="font-heading font-bold text-navy text-xl transform group-hover:-rotate-45 transition-transform duration-500">G</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-heading font-bold text-xl tracking-wider leading-none">GIRAR</span>
+                    <span class="text-[10px] tracking-[0.2em] text-gold uppercase font-medium">Import</span>
+                </div>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-8 font-medium text-sm">
+                <a href="#" class="nav-link hover:text-gold transition-colors" data-section="hero" data-i18n="nav.home">Home</a>
+                <a href="#about" class="nav-link hover:text-gold transition-colors" data-section="about" data-i18n="nav.about">About</a>
+                <div class="relative group cursor-pointer py-2">
+                    <a href="#products" class="nav-link hover:text-gold transition-colors flex items-center gap-1" data-section="products"><span data-i18n="nav.products">Products</span> <i class="ph ph-caret-down text-xs ml-0.5"></i></a>
+                    <div class="absolute top-full left-0 mt-2 w-52 bg-white text-charcoal rounded-xl shadow-lift opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 overflow-hidden transform translate-y-2 group-hover:translate-y-0 border border-gray-100">
+                        <a href="products.html?cat=furniture" class="flex items-center gap-3 px-4 py-3 hover:bg-cream hover:text-gold transition-colors text-sm"><i class="ph ph-couch text-base text-gold"></i> <span data-i18n="cat.c1">Furniture</span></a>
+                        <a href="products.html?cat=electronics" class="flex items-center gap-3 px-4 py-3 hover:bg-cream hover:text-gold transition-colors text-sm"><i class="ph ph-television text-base text-gold"></i> <span data-i18n="cat.c2">Electronics</span></a>
+                        <a href="products.html?cat=office" class="flex items-center gap-3 px-4 py-3 hover:bg-cream hover:text-gold transition-colors text-sm border-t border-gray-100"><i class="ph ph-buildings text-base text-gold"></i> <span data-i18n="cat.c3">Office & Hotel</span></a>
+                        <a href="products.html" class="flex items-center gap-3 px-4 py-3 hover:bg-cream hover:text-gold transition-colors text-sm font-semibold border-t border-gray-100"><i class="ph ph-squares-four text-base text-gold"></i> <span>View All Products</span></a>
+                    </div>
+                </div>
+                <a href="#services" class="nav-link hover:text-gold transition-colors" data-section="services" data-i18n="nav.services">Services</a>
+                <a href="#projects" class="nav-link hover:text-gold transition-colors" data-section="projects" data-i18n="nav.gallery">Gallery</a>
+                <a href="#contact" class="nav-link hover:text-gold transition-colors" data-section="contact" data-i18n="nav.contact">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="booking.html" class="hidden md:inline-flex items-center gap-2 btn-gold text-navy font-semibold px-6 py-2.5 rounded-full transition-all duration-300 shadow-gold hover:shadow-lg transform hover:-translate-y-0.5">
+                    <span data-i18n="nav.cta">Request Quote</span>
+                    <i class="ph ph-arrow-right font-bold"></i>
+                </a>
+                
+                <div class="lang-pill ml-2">
+                    <button onclick="setLang('en')" data-lang-btn="en" class="lang-active">EN</button>
+                    <button onclick="setLang('am')" data-lang-btn="am">አማ</button>
+                </div>
+
+                <button id="mobile-menu-btn" class="lg:hidden text-2xl p-2 focus:outline-none focus:text-gold" aria-label="Open menu">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="lg:hidden absolute top-full left-0 w-full bg-navy/95 backdrop-blur-xl border-t border-white/10 hidden flex-col py-4 px-6 shadow-2xl">
+            <a href="#" class="py-3 border-b border-white/10 hover:text-gold transition-colors" data-i18n="nav.m.home">Home</a>
+            <a href="#about" class="py-3 border-b border-white/10 hover:text-gold transition-colors" data-i18n="nav.m.about">About Us</a>
+            <a href="#products" class="py-3 border-b border-white/10 hover:text-gold transition-colors" data-i18n="nav.m.products">Products</a>
+            <a href="#services" class="py-3 border-b border-white/10 hover:text-gold transition-colors" data-i18n="nav.m.services">Import Services</a>
+            <a href="#projects" class="py-3 border-b border-white/10 hover:text-gold transition-colors" data-i18n="nav.m.gallery">Gallery</a>
+            <a href="#contact" class="py-3 border-b border-white/10 hover:text-gold transition-colors" data-i18n="nav.m.contact">Contact</a>
+            <a href="products.html" class="py-3 border-b border-white/10 hover:text-gold transition-colors flex items-center justify-between" data-i18n="nav.m.products">View All Products <i class="ph ph-arrow-right text-sm"></i></a>
+            <a href="booking.html" class="mt-4 btn-gold text-navy font-semibold text-center py-3 rounded-lg w-full block" data-i18n="nav.cta">Request Quote</a>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════ HERO ═══════════════════════ -->
+    <header class="relative h-screen min-h-[640px] flex items-center justify-center overflow-hidden bg-navy" id="hero">
+        <div id="hero-canvas"></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-navy/80 via-navy/55 to-navy-dark/80 z-0"></div>
+
+        <!-- Decorative gold line accent -->
+        <div class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-40 bg-gradient-to-b from-transparent via-gold to-transparent opacity-60 hidden lg:block"></div>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto mt-16">
+            <span class="reveal inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-white/8 border border-white/18 text-gold text-xs font-semibold tracking-[0.15em] mb-8 backdrop-blur-sm uppercase">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold inline-block animate-pulse"></span>
+                <span data-i18n="hero.badge">Premium Import Solutions — Dubai · Turkey · Europe</span>
+            </span>
+            <h1 class="reveal reveal-delay-1 font-heading text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-4 drop-shadow-lg" data-i18n="hero.h1">
+                Elevating Spaces with
+            </h1>
+            <h1 class="reveal reveal-delay-1 font-serif text-5xl md:text-7xl lg:text-8xl font-semibold italic text-gold leading-none mb-8 drop-shadow-lg" data-i18n="hero.h2">
+                Global Excellence
+            </h1>
+            <p class="reveal reveal-delay-2 text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto font-light leading-relaxed" data-i18n="hero.sub">
+                Bringing premium quality furniture, electronics, and home goods from Dubai, Turkey, and Europe directly to Ethiopia.
+            </p>
+            <div class="reveal reveal-delay-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#products" class="w-full sm:w-auto btn-gold text-navy font-semibold px-8 py-4 rounded-full transition-all duration-300 text-base shadow-gold hover:shadow-lg transform hover:-translate-y-0.5 inline-flex items-center justify-center gap-2">
+                    <i class="ph ph-stack text-lg"></i> <span data-i18n="hero.cta1">Browse Collection</span>
+                </a>
+                <a href="booking.html" class="w-full sm:w-auto bg-transparent border-2 border-white/70 hover:border-gold hover:text-gold text-white font-medium px-8 py-4 rounded-full transition-all duration-300 text-base backdrop-blur-sm inline-flex items-center justify-center gap-2">
+                    <i class="ph ph-paper-plane-right text-lg"></i> <span data-i18n="hero.cta2">Request a Quote</span>
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 animate-bounce">
+            <a href="#why-us" class="text-white/60 hover:text-gold transition-colors flex flex-col items-center gap-2">
+                <span class="text-[10px] tracking-[0.25em] uppercase font-medium" data-i18n="hero.scroll">Discover</span>
+                <i class="ph ph-caret-double-down text-lg"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════ WHY US ═══════════════════════ -->
+    <section id="why-us" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="section-label block mb-3" data-i18n="whyus.label">Why Girar Import</span>
+                <h3 class="font-heading text-3xl md:text-4xl font-bold text-navy" data-i18n="whyus.title">The Premium Choice for Your Import Needs</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="reveal reveal-delay-1 bg-cream p-8 rounded-2xl card-lift border border-gray-100 group">
+                    <div class="w-14 h-14 bg-white rounded-xl flex items-center justify-center shadow-card mb-6 text-gold text-3xl group-hover:bg-gold group-hover:text-white transition-colors duration-300">
+                        <i class="ph ph-airplane-tilt"></i>
+                    </div>
+                    <h4 class="font-heading font-semibold text-xl text-navy mb-3" data-i18n="whyus.c1.title">Direct Import</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed" data-i18n="whyus.c1.desc">We cut out the middlemen, sourcing directly from top manufacturers globally to ensure authenticity and value.</p>
+                </div>
+                
+                <div class="reveal reveal-delay-2 bg-cream p-8 rounded-2xl card-lift border border-gray-100 group">
+                    <div class="w-14 h-14 bg-white rounded-xl flex items-center justify-center shadow-card mb-6 text-gold text-3xl group-hover:bg-gold group-hover:text-white transition-colors duration-300">
+                        <i class="ph ph-tag"></i>
+                    </div>
+                    <h4 class="font-heading font-semibold text-xl text-navy mb-3" data-i18n="whyus.c2.title">Competitive Pricing</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed" data-i18n="whyus.c2.desc">Benefit from our established logistics network that guarantees the best value for premium products.</p>
+                </div>
+
+                <div class="reveal reveal-delay-3 bg-cream p-8 rounded-2xl card-lift border border-gray-100 group">
+                    <div class="w-14 h-14 bg-white rounded-xl flex items-center justify-center shadow-card mb-6 text-gold text-3xl group-hover:bg-gold group-hover:text-white transition-colors duration-300">
+                        <i class="ph ph-medal"></i>
+                    </div>
+                    <h4 class="font-heading font-semibold text-xl text-navy mb-3" data-i18n="whyus.c3.title">Premium Quality</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed" data-i18n="whyus.c3.desc">Every item undergoes strict quality checks before shipping, ensuring only the best reaches Ethiopia.</p>
+                </div>
+
+                <div class="reveal reveal-delay-1 bg-cream p-8 rounded-2xl card-lift border border-gray-100 group">
+                    <div class="w-14 h-14 bg-white rounded-xl flex items-center justify-center shadow-card mb-6 text-gold text-3xl group-hover:bg-gold group-hover:text-white transition-colors duration-300">
+                        <i class="ph ph-buildings"></i>
+                    </div>
+                    <h4 class="font-heading font-semibold text-xl text-navy mb-3" data-i18n="whyus.c4.title">Wholesale & Projects</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed" data-i18n="whyus.c4.desc">Specialized divisions for handling large-scale orders for hotels, offices, and real estate developers.</p>
+                </div>
+
+                <div class="reveal reveal-delay-2 bg-cream p-8 rounded-2xl card-lift border border-gray-100 group">
+                    <div class="w-14 h-14 bg-white rounded-xl flex items-center justify-center shadow-card mb-6 text-gold text-3xl group-hover:bg-gold group-hover:text-white transition-colors duration-300">
+                        <i class="ph ph-clock"></i>
+                    </div>
+                    <h4 class="font-heading font-semibold text-xl text-navy mb-3" data-i18n="whyus.c5.title">Fast & Reliable Delivery</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed" data-i18n="whyus.c5.desc">Optimized shipping routes from our main hubs ensure your goods arrive safely and on time.</p>
+                </div>
+
+                <div class="reveal reveal-delay-3 bg-cream p-8 rounded-2xl card-lift border border-gray-100 group">
+                    <div class="w-14 h-14 bg-white rounded-xl flex items-center justify-center shadow-card mb-6 text-gold text-3xl group-hover:bg-gold group-hover:text-white transition-colors duration-300">
+                        <i class="ph ph-handshake"></i>
+                    </div>
+                    <h4 class="font-heading font-semibold text-xl text-navy mb-3" data-i18n="whyus.c6.title">Trusted Suppliers</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed" data-i18n="whyus.c6.desc">Long-standing relationships with renowned brands and manufacturers in Europe, Turkey, and UAE.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════ ABOUT ═══════════════════════ -->
+    <section id="about" class="py-24 bg-navy text-white overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-gold/5 -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-gold/5 translate-y-1/2 -translate-x-1/4 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <span class="section-label block mb-4" data-i18n="about.label">Our Story</span>
+                    <h3 class="font-serif text-4xl md:text-5xl lg:text-6xl font-semibold italic text-white leading-tight mb-6">
+                        <span data-i18n="about.title1">Bridging the World's</span><br><span class="text-gold" data-i18n="about.title2">Best to Ethiopia</span>
+                    </h3>
+                    <p class="text-gray-300 text-lg mb-6 font-light leading-relaxed" data-i18n="about.p1">
+                        Founded in Addis Ababa, Girar Import was born from a simple conviction: that Ethiopian homes, hotels, and offices deserve access to the same world-class furniture and technology enjoyed anywhere else on earth.
+                    </p>
+                    <p class="text-gray-400 text-base leading-relaxed mb-8" data-i18n="about.p2">
+                        We built direct relationships with manufacturers in Istanbul, Dubai, and across Europe — eliminating layers of middlemen and bringing genuine quality at fair prices. Today, we are the trusted import partner for homeowners, interior designers, hoteliers, and developers across Ethiopia.
+                    </p>
+                    <a href="#contact" class="inline-flex items-center gap-2 text-gold font-semibold hover:gap-4 transition-all duration-300 group">
+                        <span data-i18n="about.cta">Work with us</span> <i class="ph ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <div class="reveal reveal-delay-2 grid grid-cols-2 gap-4">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-8 col-span-2 flex items-center gap-6">
+                        <div class="text-5xl font-heading font-bold text-gold">8+</div>
+                        <div>
+                            <div class="text-white font-semibold text-lg" data-i18n="about.stat1">Years of Excellence</div>
+                            <div class="text-gray-400 text-sm mt-1" data-i18n="about.stat1d">Serving the Ethiopian market with premium imported goods since 2016.</div>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center">
+                        <div class="text-4xl font-heading font-bold text-gold mb-2">500+</div>
+                        <div class="text-gray-300 text-sm" data-i18n="about.stat2">Happy Clients</div>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center">
+                        <div class="text-4xl font-heading font-bold text-gold mb-2">3</div>
+                        <div class="text-gray-300 text-sm" data-i18n="about.stat3">Import Hubs</div>
+                    </div>
+                    <div class="col-span-2 bg-gold/10 border border-gold/20 rounded-2xl p-6 flex items-center gap-4">
+                        <i class="ph-fill ph-seal-check text-3xl text-gold shrink-0"></i>
+                        <p class="text-gray-300 text-sm leading-relaxed" data-i18n="about.certified">All imports are fully customs-cleared and come with official documentation and supplier warranties.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════ CATEGORIES ═══════════════════════ -->
+    <section id="categories" class="py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div class="max-w-2xl">
+                    <span class="section-label block mb-3" data-i18n="cat.label">Our Collection</span>
+                    <h3 class="font-heading text-3xl md:text-4xl font-bold text-navy" data-i18n="cat.title">Discover Our Product Categories</h3>
+                </div>
+                <a href="products.html" class="hidden md:inline-flex items-center gap-2 text-navy font-semibold hover:text-gold transition-colors text-sm">
+                    <span data-i18n="cat.viewAll">View All Categories</span> <i class="ph ph-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 h-auto lg:h-[620px]">
+                <a href="products.html?cat=furniture" class="reveal img-zoom-container relative rounded-2xl overflow-hidden shadow-premium lg:col-span-2 lg:row-span-2 group min-h-[320px]">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Premium Living Room Furniture" class="img-zoom absolute inset-0 w-full h-full object-cover object-center">
+                    <div class="absolute inset-0 gradient-overlay"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <div class="bg-gold text-navy text-xs font-bold uppercase tracking-wider py-1 px-3 rounded-full inline-block mb-3" data-i18n="cat.popular">Most Popular</div>
+                        <h4 class="font-heading text-3xl font-bold text-white mb-2 group-hover:text-gold transition-colors duration-300" data-i18n="cat.c1">Furniture</h4>
+                        <p class="text-gray-300 text-sm max-w-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 -translate-y-2 group-hover:translate-y-0" data-i18n="cat.d1">Elevate your living spaces with our curated selection of modern, luxurious furniture pieces.</p>
+                    </div>
+                </a>
+
+                <a href="products.html?cat=electronics" class="reveal reveal-delay-1 img-zoom-container relative rounded-2xl overflow-hidden shadow-premium group min-h-[200px]">
+                    <img src="https://images.unsplash.com/photo-1550009158-9ebf6d250400?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modern Electronics" class="img-zoom absolute inset-0 w-full h-full object-cover">
+                    <div class="absolute inset-0 gradient-overlay"></div>
+                    <div class="absolute bottom-0 left-0 p-6 w-full">
+                        <h4 class="font-heading text-2xl font-bold text-white mb-1 group-hover:text-gold transition-colors" data-i18n="cat.c2">Electronics & Appliances</h4>
+                        <p class="text-gray-300 text-xs opacity-0 group-hover:opacity-100 transition-opacity" data-i18n="cat.d2">State-of-the-art technology for modern living.</p>
+                    </div>
+                </a>
+
+                <a href="products.html?cat=office" class="reveal reveal-delay-2 img-zoom-container relative rounded-2xl overflow-hidden shadow-premium group min-h-[200px]">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Office Furniture" class="img-zoom absolute inset-0 w-full h-full object-cover">
+                    <div class="absolute inset-0 gradient-overlay"></div>
+                    <div class="absolute bottom-0 left-0 p-6 w-full">
+                        <h4 class="font-heading text-2xl font-bold text-white mb-1 group-hover:text-gold transition-colors" data-i18n="cat.c3">Office & Hotel Solutions</h4>
+                        <p class="text-gray-300 text-xs opacity-0 group-hover:opacity-100 transition-opacity" data-i18n="cat.d3">Bulk furnishing for professional environments.</p>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="mt-8 text-center md:hidden reveal">
+                <a href="products.html" class="inline-flex items-center gap-2 text-navy font-semibold hover:text-gold transition-colors">
+                    View All Categories <i class="ph ph-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════ PRODUCTS ═══════════════════════ -->
+    <section id="products" class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="section-label block mb-3" data-i18n="prod.label">Latest Arrivals</span>
+                <h3 class="font-heading text-3xl md:text-4xl font-bold text-navy" data-i18n="prod.title">Featured Imported Products</h3>
+            </div>
+
+            <div class="relative reveal reveal-delay-1">
+                <div class="flex overflow-x-auto gap-6 pb-8 no-scrollbar snap-x snap-mandatory" id="product-slider">
+                    
+                    <!-- Product 1 -->
+                    <div class="snap-start shrink-0 w-80 sm:w-96 bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card card-lift group">
+                        <div class="relative h-64 overflow-hidden bg-cream">
+                            <a href="products.html?product=istanbul%20velvet%20sofa%20set" class="block w-full h-full">
+                                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Turkish Velvet Sofa" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                            </a>
+                            <button class="heart-btn absolute top-4 right-4 bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)">
+                                <i class="ph ph-heart text-xl"></i>
+                            </button>
+                            <div class="absolute top-4 left-4 bg-navy text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1.5">
+                                <img src="https://flagcdn.com/w20/tr.png" alt="Turkey" class="w-4 h-3 rounded-sm"> Turkey
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs text-gray-400 mb-2 uppercase tracking-wider font-medium">Living Room Furniture</div>
+                            <h4 class="font-heading font-semibold text-lg text-navy mb-2 line-clamp-1">
+                                <a href="products.html?product=istanbul%20velvet%20sofa%20set" class="hover:text-gold transition-colors">Istanbul Velvet Sofa Set</a>
+                            </h4>
+                            <p class="text-gray-500 text-sm mb-5 line-clamp-2">Luxurious 3-piece velvet sofa with gold accents, imported directly from premium Turkish manufacturers.</p>
+                            <a href="booking.html?product=Istanbul%20Velvet%20Sofa%20Set&category=furniture&origin=turkey" class="block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-sm">Request Quote</a>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="snap-start shrink-0 w-80 sm:w-96 bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card card-lift group">
+                        <div class="relative h-64 overflow-hidden bg-cream">
+                            <a href="products.html?product=european%20smart%20multi%20door%20fridge" class="block w-full h-full">
+                                <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Smart Refrigerator" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                            </a>
+                            <button class="heart-btn absolute top-4 right-4 bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)">
+                                <i class="ph ph-heart text-xl"></i>
+                            </button>
+                            <div class="absolute top-4 left-4 bg-navy text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1.5">
+                                <img src="https://flagcdn.com/w20/de.png" alt="Germany" class="w-4 h-3 rounded-sm"> Europe
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs text-gray-400 mb-2 uppercase tracking-wider font-medium">Home Appliances</div>
+                            <h4 class="font-heading font-semibold text-lg text-navy mb-2 line-clamp-1">
+                                <a href="products.html?product=european%20smart%20multi%20door%20fridge" class="hover:text-gold transition-colors">European Smart Multi-Door Fridge</a>
+                            </h4>
+                            <p class="text-gray-500 text-sm mb-5 line-clamp-2">Energy-efficient, ultra-modern multi-door refrigerator with smart cooling technology and digital display.</p>
+                            <a href="booking.html?product=European%20Smart%20Multi-Door%20Fridge&category=appliances&origin=europe" class="block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-sm">Request Quote</a>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="snap-start shrink-0 w-80 sm:w-96 bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card card-lift group">
+                        <div class="relative h-64 overflow-hidden bg-cream">
+                            <a href="products.html?product=emirates%20crystal%20chandelier" class="block w-full h-full">
+                                <img src="https://images.unsplash.com/photo-1505693314120-0d443867891c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Dubai Chandelier" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                            </a>
+                            <button class="heart-btn absolute top-4 right-4 bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)">
+                                <i class="ph ph-heart text-xl"></i>
+                            </button>
+                            <div class="absolute top-4 left-4 bg-navy text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1.5">
+                                <img src="https://flagcdn.com/w20/ae.png" alt="UAE" class="w-4 h-3 rounded-sm"> Dubai
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs text-gray-400 mb-2 uppercase tracking-wider font-medium">Lighting & Decor</div>
+                            <h4 class="font-heading font-semibold text-lg text-navy mb-2 line-clamp-1">
+                                <a href="products.html?product=emirates%20crystal%20chandelier" class="hover:text-gold transition-colors">Emirates Crystal Chandelier</a>
+                            </h4>
+                            <p class="text-gray-500 text-sm mb-5 line-clamp-2">Exquisite multi-tier crystal chandelier designed for grand entryways and luxury dining rooms.</p>
+                            <a href="booking.html?product=Emirates%20Crystal%20Chandelier&category=lighting&origin=dubai" class="block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-sm">Request Quote</a>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="snap-start shrink-0 w-80 sm:w-96 bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card card-lift group">
+                        <div class="relative h-64 overflow-hidden bg-cream">
+                            <a href="products.html?product=italian%20executive%20mahogany%20desk" class="block w-full h-full">
+                                <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Executive Office Desk" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700">
+                            </a>
+                            <button class="heart-btn absolute top-4 right-4 bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)">
+                                <i class="ph ph-heart text-xl"></i>
+                            </button>
+                            <div class="absolute top-4 left-4 bg-navy text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1.5">
+                                <img src="https://flagcdn.com/w20/it.png" alt="Italy" class="w-4 h-3 rounded-sm"> Europe
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs text-gray-400 mb-2 uppercase tracking-wider font-medium">Office Furniture</div>
+                            <h4 class="font-heading font-semibold text-lg text-navy mb-2 line-clamp-1">
+                                <a href="products.html?product=italian%20executive%20mahogany%20desk" class="hover:text-gold transition-colors">Italian Executive Mahogany Desk</a>
+                            </h4>
+                            <p class="text-gray-500 text-sm mb-5 line-clamp-2">Premium solid wood executive desk with leather inlay and integrated cable management system.</p>
+                            <a href="booking.html?product=Italian%20Executive%20Mahogany%20Desk&category=office&origin=europe" class="block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-sm">Request Quote</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center gap-4 mt-6">
+                    <button id="slider-prev" class="w-12 h-12 rounded-full border-2 border-gray-200 flex items-center justify-center text-navy hover:bg-gold hover:text-white hover:border-gold transition-all duration-300 focus:outline-none">
+                        <i class="ph ph-arrow-left text-xl"></i>
+                    </button>
+                    <button id="slider-next" class="w-12 h-12 rounded-full border-2 border-gray-200 flex items-center justify-center text-navy hover:bg-gold hover:text-white hover:border-gold transition-all duration-300 focus:outline-none">
+                        <i class="ph ph-arrow-right text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10 reveal">
+                <a href="products.html" class="inline-flex items-center gap-2 text-navy font-semibold hover:text-gold transition-colors border-b-2 border-gold pb-0.5">
+                    <span data-i18n="prod.explore">Explore All Products</span> <i class="ph ph-arrow-right text-sm"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════ SOURCING / GLOBE ═══════════════════════ -->
+    <section id="sourcing" class="relative py-24 bg-navy text-white overflow-hidden min-h-[600px] flex items-center">
+        <div id="globe-canvas" class="opacity-80"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full flex flex-col md:flex-row items-center pointer-events-none">
+            <div class="md:w-1/2 md:pr-12 pointer-events-auto reveal">
+                <span class="section-label block mb-3" data-i18n="src.label">Global Network</span>
+                <h3 class="font-heading text-3xl md:text-5xl font-bold mb-6 leading-tight" data-i18n="src.title">Countries We<br>Import From</h3>
+                <p class="text-gray-300 text-lg mb-8 font-light leading-relaxed" data-i18n="src.desc">
+                    We have established a robust global supply chain, sourcing the finest goods from premier markets. Drag the globe to explore our hubs.
+                </p>
+                
+                <ul class="space-y-5">
+                    <li class="flex items-center gap-4 group">
+                        <div class="w-11 h-11 rounded-full bg-white/8 flex items-center justify-center shrink-0 border border-white/15 group-hover:border-gold transition-colors">
+                            <img src="https://flagcdn.com/w20/ae.png" alt="UAE Flag" class="w-5">
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-semibold text-lg text-gold leading-none" data-i18n="src.l1">Dubai (UAE)</h4>
+                            <p class="text-gray-400 text-sm mt-1" data-i18n="src.d1">Electronics, Lighting, and Modern Furnishings.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-center gap-4 group">
+                        <div class="w-11 h-11 rounded-full bg-white/8 flex items-center justify-center shrink-0 border border-white/15 group-hover:border-gold transition-colors">
+                            <img src="https://flagcdn.com/w20/tr.png" alt="Turkey Flag" class="w-5">
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-semibold text-lg text-gold leading-none" data-i18n="src.l2">Turkey</h4>
+                            <p class="text-gray-400 text-sm mt-1" data-i18n="src.d2">Premium Textiles, Classic Furniture, and Home Goods.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-center gap-4 group">
+                        <div class="w-11 h-11 rounded-full bg-white/8 flex items-center justify-center shrink-0 border border-white/15 group-hover:border-gold transition-colors">
+                            <img src="https://flagcdn.com/w20/eu.png" alt="Europe Flag" class="w-5 rounded-sm">
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-semibold text-lg text-gold leading-none" data-i18n="src.l3">Europe</h4>
+                            <p class="text-gray-400 text-sm mt-1" data-i18n="src.d3">High-end Appliances, Minimalist Design, and Office Fittings.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="md:w-1/2 h-[400px] mt-12 md:mt-0 flex items-center justify-center relative pointer-events-auto">
+                <div class="absolute bottom-0 right-0 bg-white/8 backdrop-blur-md border border-white/15 px-4 py-2 rounded-xl text-xs flex items-center gap-2">
+                    <i class="ph ph-hand-swipe-left text-base text-gold"></i> Drag to rotate globe
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════ STATS ═══════════════════════ -->
+    <section class="py-20 bg-navy-dark relative overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.04] bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <!-- Gold line accent -->
+        <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="reveal">
+                    <div class="text-5xl md:text-6xl font-heading font-bold text-gold mb-2 stat-num"><span class="counter" data-target="1000">0</span>+</div>
+                    <div class="text-gray-400 text-xs uppercase tracking-[0.18em]" data-i18n="stat.products">Premium Products</div>
+                </div>
+                <div class="reveal reveal-delay-1">
+                    <div class="text-5xl md:text-6xl font-heading font-bold text-gold mb-2 stat-num"><span class="counter" data-target="500">0</span>+</div>
+                    <div class="text-gray-400 text-xs uppercase tracking-[0.18em]" data-i18n="stat.clients">Happy Clients</div>
+                </div>
+                <div class="reveal reveal-delay-2">
+                    <div class="text-5xl md:text-6xl font-heading font-bold text-gold mb-2 stat-num"><span class="counter" data-target="3">0</span>+</div>
+                    <div class="text-gray-400 text-xs uppercase tracking-[0.18em]" data-i18n="stat.regions">Import Regions</div>
+                </div>
+                <div class="reveal reveal-delay-3">
+                    <div class="text-5xl md:text-6xl font-heading font-bold text-gold mb-2 stat-num"><span class="counter" data-target="10">0</span>+</div>
+                    <div class="text-gray-400 text-xs uppercase tracking-[0.18em]" data-i18n="stat.categories">Categories</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════ PROCESS ═══════════════════════ -->
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+                <span class="section-label block mb-3" data-i18n="proc.label">Our Process</span>
+                <h3 class="font-heading text-3xl md:text-4xl font-bold text-navy" data-i18n="proc.title">How We Bring Quality to You</h3>
+            </div>
+
+            <div class="relative">
+                <div class="hidden md:block absolute top-10 left-0 w-full h-0.5 bg-gray-100 z-0"></div>
+                <div class="hidden md:block absolute top-10 left-0 w-0 h-0.5 bg-gold z-0 transition-all duration-1000 ease-out" id="timeline-progress"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-6 relative z-10">
+                    <div class="reveal reveal-delay-1 flex flex-col items-center text-center">
+                        <div class="w-20 h-20 bg-white border-4 border-gray-100 rounded-full flex items-center justify-center text-gold text-3xl mb-6 shadow-card z-10 timeline-node">
+                            <i class="ph ph-magnifying-glass"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-navy mb-2" data-i18n="proc.s1">1. Source</h4>
+                        <p class="text-gray-500 text-sm" data-i18n="proc.s1d">Identifying premium products from trusted international manufacturers.</p>
+                    </div>
+                    <div class="reveal reveal-delay-2 flex flex-col items-center text-center">
+                        <div class="w-20 h-20 bg-white border-4 border-gray-100 rounded-full flex items-center justify-center text-gold text-3xl mb-6 shadow-card z-10 timeline-node">
+                            <i class="ph ph-boat"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-navy mb-2" data-i18n="proc.s2">2. Import</h4>
+                        <p class="text-gray-500 text-sm" data-i18n="proc.s2d">Managing all logistics, customs, and secure transport to Ethiopia.</p>
+                    </div>
+                    <div class="reveal reveal-delay-3 flex flex-col items-center text-center">
+                        <div class="w-20 h-20 bg-white border-4 border-gray-100 rounded-full flex items-center justify-center text-gold text-3xl mb-6 shadow-card z-10 timeline-node">
+                            <i class="ph ph-shield-check"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-navy mb-2" data-i18n="proc.s3">3. Quality Check</h4>
+                        <p class="text-gray-500 text-sm" data-i18n="proc.s3d">Rigorous inspection upon arrival to ensure zero defects.</p>
+                    </div>
+                    <div class="reveal flex flex-col items-center text-center" style="transition-delay:0.4s">
+                        <div class="w-20 h-20 bg-white border-4 border-gray-100 rounded-full flex items-center justify-center text-gold text-3xl mb-6 shadow-card z-10 timeline-node">
+                            <i class="ph ph-truck"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-navy mb-2" data-i18n="proc.s4">4. Delivery</h4>
+                        <p class="text-gray-500 text-sm" data-i18n="proc.s4d">Safe, timely delivery and installation at your location.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════ TESTIMONIALS ═══════════════════════ -->
+    <section class="py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="section-label block mb-3" data-i18n="test.label">Testimonials</span>
+                <h3 class="font-heading text-3xl md:text-4xl font-bold text-navy" data-i18n="test.title">What Our Clients Say</h3>
+            </div>
+
+            <div class="relative overflow-hidden reveal reveal-delay-1">
+                <div id="testimonial-track" class="flex transition-transform duration-500 ease-out">
+
+                    <!-- Review 1 -->
+                    <div class="w-full shrink-0 px-4 md:px-8">
+                        <div class="max-w-3xl mx-auto bg-white p-10 rounded-3xl shadow-card border border-gray-100 relative">
+                            <i class="ph-fill ph-quotes text-6xl text-gold/15 absolute top-6 right-8"></i>
+                            <div class="flex text-gold mb-6 gap-0.5">
+                                <i class="ph-fill ph-star text-sm"></i><i class="ph-fill ph-star text-sm"></i><i class="ph-fill ph-star text-sm"></i><i class="ph-fill ph-star text-sm"></i><i class="ph-fill ph-star text-sm"></i>
+                            </div>
+                            <p class="text-gray-600 mb-8 text-lg leading-relaxed font-light relative z-10 font-serif italic">
+                                "Girar Import supplied all the furniture for our new boutique hotel. The quality of the Turkish furniture exceeded our expectations, and they handled the bulk import flawlessly."
+                            </p>
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 bg-navy rounded-full flex items-center justify-center text-white font-bold font-heading text-lg">S</div>
+                                <div>
+                                    <h4 class="font-heading font-bold text-navy">Samuel T.</h4>
+                                    <span class="text-sm text-gray-500">Hotel Developer, Addis Ababa</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 2 -->
+                    <div class="w-full shrink-0 px-4 md:px-8">
+                        <div class="max-w-3xl mx-auto bg-white p-10 rounded-3xl shadow-card border border-gray-100 relative">
+                            <i class="ph-fill ph-quotes text-6xl text-gold/15 absolute top-6 right-8"></i>
+                            <div class="flex text-gold mb-6 gap-0.5">
+                                <i class="ph-fill ph-star text-sm"></i><i class="ph-fill ph-star text-sm"></i><i class="ph-fill ph-star text-sm"></i><i class="ph-fill ph-star text-sm"></i><i class="ph-fill ph-star text-sm"></i>
+                            </div>
+                            <p class="text-gray-600 mb-8 text-lg leading-relaxed font-light relative z-10 font-serif italic">
+                                "I was looking for a specific European smart fridge and they sourced it for me within weeks. Excellent communication and highly professional service from start to finish."
+                            </p>
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 bg-gold rounded-full flex items-center justify-center text-navy font-bold font-heading text-lg">B</div>
+                                <div>
+                                    <h4 class="font-heading font-bold text-navy">Beti M.</h4>
+                                    <span class="text-sm text-gray-500">Homeowner</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 3 -->
+                    <div class="w-full shrink-0 px-4 md:px-8">
+                        <div class="max-w-3xl mx-auto bg-white p-10 rounded-3xl shadow-card border border-gray-100 relative">
+                            <i class="ph-fill ph-quotes text-6xl text-gold/15 absolute top-6 right-8"></i>
+                            <div class="flex text-gold mb-6 gap-0.5">
+                                <i class="ph-fill ph-star text-sm"></i><i class="ph-fill ph-star text-sm"></i><i class="ph-fill ph-star text-sm"></i><i class="ph-fill ph-star text-sm"></i><i class="ph-fill ph-star text-sm"></i>
+                            </div>
+                            <p class="text-gray-600 mb-8 text-lg leading-relaxed font-light relative z-10 font-serif italic">
+                                "As an interior designer, I rely on Girar for my projects. Their selection of Dubai lighting fixtures and competitive pricing makes them my go-to partner every single time."
+                            </p>
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 bg-gray-200 rounded-full flex items-center justify-center text-navy font-bold font-heading text-lg">D</div>
+                                <div>
+                                    <h4 class="font-heading font-bold text-navy">Dawit K.</h4>
+                                    <span class="text-sm text-gray-500">Interior Designer</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dots nav -->
+                <div class="flex justify-center items-center gap-2 mt-8">
+                    <button class="dot active" onclick="goToSlide(0)" aria-label="Slide 1"></button>
+                    <button class="dot" onclick="goToSlide(1)" aria-label="Slide 2"></button>
+                    <button class="dot" onclick="goToSlide(2)" aria-label="Slide 3"></button>
+                </div>
+
+                <!-- Arrow controls -->
+                <button id="test-prev" class="absolute left-0 top-1/2 -translate-y-1/2 w-10 h-10 bg-white shadow-card rounded-full flex items-center justify-center text-navy hover:bg-gold hover:text-white transition-colors hidden md:flex" aria-label="Previous">
+                    <i class="ph ph-caret-left"></i>
+                </button>
+                <button id="test-next" class="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 bg-white shadow-card rounded-full flex items-center justify-center text-navy hover:bg-gold hover:text-white transition-colors hidden md:flex" aria-label="Next">
+                    <i class="ph ph-caret-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════ QUOTE FORM ═══════════════════════ -->
+    <section id="quote" class="py-24 bg-gold relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-72 h-72 bg-white opacity-10 rounded-full filter blur-3xl transform translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-navy opacity-8 rounded-full filter blur-3xl transform -translate-x-1/2 translate-y-1/2 pointer-events-none"></div>
+        
+        <div class="max-w-5xl mx-auto px-6 lg:px-12 relative z-10">
+            <div class="bg-white rounded-3xl p-8 md:p-12 shadow-2xl flex flex-col md:flex-row items-start gap-12">
+                <div class="md:w-5/12 reveal">
+                    <span class="section-label block mb-4" data-i18n="contact.label">Get In Touch</span>
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold text-navy mb-4 leading-tight" data-i18n="contact.title">Let's Start Your Import Journey</h2>
+                    <p class="text-gray-500 mb-8 text-sm leading-relaxed" data-i18n="contact.sub">Send us a message and our team will get back to you within 24 hours.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-cream flex items-center justify-center text-gold shrink-0">
+                                <i class="ph-fill ph-phone-call text-lg"></i>
+                            </div>
+                            <span class="text-navy font-semibold text-sm">+251 911 123 456</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-cream flex items-center justify-center text-gold shrink-0">
+                                <i class="ph-fill ph-envelope-simple text-lg"></i>
+                            </div>
+                            <span class="text-navy font-semibold text-sm">sales@girarimport.com</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-cream flex items-center justify-center text-gold shrink-0">
+                                <i class="ph-fill ph-clock text-lg"></i>
+                            </div>
+                            <span class="text-navy font-semibold text-sm">Mon – Sat, 9 AM – 6 PM</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-7/12 w-full reveal reveal-delay-2">
+                    <form id="quote-form" class="space-y-5" onsubmit="handleSubmit(event)">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="field-wrapper" id="fw-name">
+                                <input type="text" id="f-name" placeholder=" " required>
+                                <label for="f-name" data-i18n="contact.name">Full Name</label>
+                                <p class="field-error">Please enter your name.</p>
+                            </div>
+                            <div class="field-wrapper" id="fw-phone">
+                                <input type="tel" id="f-phone" placeholder=" " required>
+                                <label for="f-phone" data-i18n="contact.phone">Phone Number</label>
+                                <p class="field-error">Please enter your number.</p>
+                            </div>
+                        </div>
+                        <div class="field-wrapper">
+                            <select id="f-product" required>
+                                <option value="" disabled selected hidden></option>
+                                <option>General Inquiry</option>
+                                <option>Furniture & Home Goods</option>
+                                <option>Electronics & Appliances</option>
+                                <option>Hotel / Office Bulk Order</option>
+                            </select>
+                            <label for="f-product">Product of Interest</label>
+                        </div>
+                        <div class="field-wrapper textarea-wrap" id="fw-message">
+                            <textarea id="f-message" rows="3" placeholder=" " required></textarea>
+                            <label for="f-message" data-i18n="contact.message">Your Message</label>
+                            <p class="field-error">Please add a message.</p>
+                        </div>
+                        <button type="submit" id="submit-btn" class="w-full bg-navy hover:bg-navy-light text-white font-semibold py-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 relative overflow-hidden group">
+                            <span id="submit-text" data-i18n="contact.submit">Submit Request</span>
+                            <i class="ph ph-paper-plane-right group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        
+                        <div id="form-msg" class="hidden text-sm text-emerald-700 font-medium text-center py-3 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center gap-2">
+                            <i class="ph-fill ph-check-circle text-emerald-500 text-lg"></i>
+                            Request sent! We'll be in touch soon.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+    <footer id="contact" class="bg-navy-dark pt-20 pb-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <a href="#" class="flex items-center gap-2 mb-6">
+                        <div class="w-9 h-9 bg-gold rounded-sm flex items-center justify-center">
+                            <span class="font-heading font-bold text-navy text-lg">G</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-heading font-bold text-lg tracking-wider text-white leading-none">GIRAR</span>
+                            <span class="text-[9px] tracking-[0.2em] text-gold uppercase font-medium">Import</span>
+                        </div>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Bringing high-quality furniture, electronics, and home goods from Dubai, Turkey, and Europe to Ethiopia.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-gold hover:text-navy transition-all duration-300" aria-label="Facebook">
+                            <i class="ph-fill ph-facebook-logo text-lg"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-gold hover:text-navy transition-all duration-300" aria-label="Instagram">
+                            <i class="ph-fill ph-instagram-logo text-lg"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-gold hover:text-navy transition-all duration-300" aria-label="Telegram">
+                            <i class="ph-fill ph-telegram-logo text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-semibold text-white text-base mb-6">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#about" class="text-gray-400 hover:text-gold transition-colors text-sm flex items-center gap-2"><i class="ph ph-caret-right text-xs text-gold/60"></i>About Us</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-gold transition-colors text-sm flex items-center gap-2"><i class="ph ph-caret-right text-xs text-gold/60"></i>Import Services</a></li>
+                        <li><a href="#projects" class="text-gray-400 hover:text-gold transition-colors text-sm flex items-center gap-2"><i class="ph ph-caret-right text-xs text-gold/60"></i>Projects & Gallery</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition-colors text-sm flex items-center gap-2"><i class="ph ph-caret-right text-xs text-gold/60"></i>Blog & News</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-gold transition-colors text-sm flex items-center gap-2"><i class="ph ph-caret-right text-xs text-gold/60"></i>Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-semibold text-white text-base mb-6">Products</h4>
+                    <ul class="space-y-3">
+                        <li><a href="products.html?cat=furniture" class="text-gray-400 hover:text-gold transition-colors text-sm flex items-center gap-2"><i class="ph ph-caret-right text-xs text-gold/60"></i>Premium Furniture</a></li>
+                        <li><a href="products.html?cat=electronics" class="text-gray-400 hover:text-gold transition-colors text-sm flex items-center gap-2"><i class="ph ph-caret-right text-xs text-gold/60"></i>Electronics & Appliances</a></li>
+                        <li><a href="products.html?cat=lighting" class="text-gray-400 hover:text-gold transition-colors text-sm flex items-center gap-2"><i class="ph ph-caret-right text-xs text-gold/60"></i>Home & Decor Goods</a></li>
+                        <li><a href="products.html?cat=office" class="text-gray-400 hover:text-gold transition-colors text-sm flex items-center gap-2"><i class="ph ph-caret-right text-xs text-gold/60"></i>Office Furniture</a></li>
+                        <li><a href="products.html?cat=appliances" class="text-gray-400 hover:text-gold transition-colors text-sm flex items-center gap-2"><i class="ph ph-caret-right text-xs text-gold/60"></i>Hotel & Wholesale</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-semibold text-white text-base mb-6">Contact Info</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-map-pin text-gold text-base mt-0.5 shrink-0"></i>
+                            <span class="text-gray-400 text-sm">Bole Road, Premium Plaza, 3rd Floor<br>Addis Ababa, Ethiopia</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-phone text-gold text-base shrink-0"></i>
+                            <span class="text-gray-400 text-sm">+251 911 123 456</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-envelope text-gold text-base shrink-0"></i>
+                            <span class="text-gray-400 text-sm">info@girarimport.com</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-clock text-gold text-base shrink-0"></i>
+                            <span class="text-gray-400 text-sm">Mon – Sat: 9:00 AM – 6:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/8 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-xs">
+                    &copy; <script>document.write(new Date().getFullYear())</script> GIRAR IMPORT. All rights reserved.
+                </p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-gray-500 hover:text-gold text-xs transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-gold text-xs transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════ WHATSAPP ═══════════════════════ -->
+    <a href="https://wa.me/251911123456" target="_blank" rel="noopener" class="wa-btn fixed bottom-6 right-6 w-14 h-14 bg-emerald hover:bg-green-600 rounded-full flex items-center justify-center text-white shadow-lg hover:shadow-xl transition-all duration-300 z-50 transform hover:scale-110" aria-label="Chat on WhatsApp">
+        <i class="ph-fill ph-whatsapp-logo text-3xl"></i>
+    </a>
+
+    <!-- ═══════════════════════ SCRIPTS ═══════════════════════ -->
+    <script src="js/girar_home.js"></script>
+</body>
+</html>

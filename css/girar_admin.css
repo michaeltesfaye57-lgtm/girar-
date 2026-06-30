@@ -1,0 +1,72 @@
+/* ─── Base ─── */
+body {
+    background-color: #0F172A;
+    color: #E2E8F0;
+    background-image:
+        radial-gradient(circle at 15% 50%, rgba(200, 162, 79, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(200, 162, 79, 0.03) 0%, transparent 50%);
+    background-attachment: fixed;
+}
+
+/* ─── Glassmorphism utilities ─── */
+.glass-panel {
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(200, 162, 79, 0.08);
+    box-shadow: 0 4px 24px -2px rgba(200, 162, 79, 0.06), 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.glass-card {
+    background: rgba(30, 41, 59, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(200, 162, 79, 0.08);
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    background: rgba(30, 41, 59, 0.6);
+    border-color: rgba(200, 162, 79, 0.22);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 60px -10px rgba(15, 23, 42, 0.25), 0 0 16px rgba(200, 162, 79, 0.08);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0F172A; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* ─── Inputs ─── */
+input:focus { outline: none; box-shadow: none; border-color: #C8A24F; }
+
+/* ─── Animation delays ─── */
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+
+/* ─── Section label (shared with customer site) ─── */
+.section-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: #C8A24F;
+}
+
+/* ─── Card hover lift (shared with customer site) ─── */
+.card-lift { transition: transform 0.35s cubic-bezier(.22,.61,.36,1), box-shadow 0.35s cubic-bezier(.22,.61,.36,1); }
+.card-lift:hover { transform: translateY(-4px); box-shadow: 0 20px 50px -10px rgba(15, 23, 42, 0.25); }
+
+/* ─── Shake animation (login error) ─── */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

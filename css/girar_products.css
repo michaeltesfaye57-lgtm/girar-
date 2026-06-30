@@ -1,0 +1,221 @@
+body { background: #F8F9FA; }
+
+/* ── Gold button ── */
+.btn-gold {
+    background: linear-gradient(135deg, #C8A24F 0%, #D4B572 50%, #C8A24F 100%);
+    background-size: 200% auto;
+    transition: background-position 0.4s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+.btn-gold:hover {
+    background-position: right center;
+    box-shadow: 0 4px 24px -2px rgba(200, 162, 79, 0.55);
+    transform: translateY(-1px);
+}
+
+/* ── Section label ── */
+.section-label {
+    font-family: 'Poppins', sans-serif; font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase; color: #C8A24F;
+}
+
+/* ── Card hover lift ── */
+.card-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 45px -10px rgba(15,23,42,0.16); }
+
+/* ── Language pill ── */
+.lang-pill { display: flex; background: rgba(255,255,255,0.1); border-radius: 999px; padding: 2px; border: 1px solid rgba(255,255,255,0.15); }
+.lang-pill button { padding: 4px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.7); background: transparent; border: none; cursor: pointer; transition: all 0.2s; }
+.lang-pill button.lang-active { background: #C8A24F; color: #0F172A; }
+
+/* ── Filter pills ── */
+.filter-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 500;
+    border: 1.5px solid #e2e8f0; background: white; color: #475569;
+    cursor: pointer; white-space: nowrap;
+    transition: all 0.22s ease;
+}
+.filter-pill:hover { border-color: #C8A24F; color: #C8A24F; }
+.filter-pill.active { background: #0F172A; border-color: #0F172A; color: white; }
+.filter-pill.active i { color: #C8A24F; }
+
+/* ── Sticky filter bar ── */
+.filter-bar {
+    position: sticky; top: 0; z-index: 40; background: white;
+    border-bottom: 1px solid #f1f5f9;
+    box-shadow: 0 2px 14px rgba(15,23,42,0.07);
+}
+
+/* ── Page hero ── */
+.page-hero {
+    background: linear-gradient(130deg, #020617 0%, #0F172A 40%, #1E293B 100%);
+    position: relative; overflow: hidden;
+}
+.page-hero .glow-a {
+    position: absolute; top: -20%; right: -5%;
+    width: 520px; height: 520px;
+    background: radial-gradient(circle, rgba(200,162,79,0.13) 0%, transparent 70%);
+    pointer-events: none;
+}
+.page-hero .glow-b {
+    position: absolute; bottom: -30%; left: -8%;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(200,162,79,0.07) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* ── Count badge ── */
+.count-badge {
+    background: rgba(200,162,79,0.12); color: #A6833B;
+    border: 1px solid rgba(200,162,79,0.28); border-radius: 999px;
+    padding: 2px 12px; font-size: 0.72rem; font-weight: 700;
+}
+
+/* ── Origin badge on card ── */
+.origin-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(15,23,42,0.88); backdrop-filter: blur(8px);
+    color: white; font-size: 0.68rem; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px;
+}
+
+/* ── Badge tags on card ── */
+.tag-new { background: #C8A24F; color: #0F172A; }
+.tag-hot { background: #ef4444; color: white; }
+.tag-best { background: #0F172A; color: #C8A24F; border: 1px solid #C8A24F; }
+
+/* ── Category label ── */
+.cat-tag { font-size: 0.67rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #94a3b8; }
+
+/* ── Heart toggle ── */
+.heart-btn { transition: transform 0.18s ease; }
+.heart-btn:hover { transform: scale(1.2); }
+.heart-btn.liked .ph-heart::before { content: "\e140"; }
+
+/* ── Product card hidden ── */
+.product-card { transition: opacity 0.25s ease, transform 0.25s ease; }
+.product-card.hidden-card { display: none; }
+
+/* ── Search input ── */
+.search-wrap { position: relative; }
+.search-wrap .s-icon { position: absolute; left: 0.875rem; top: 50%; transform: translateY(-50%); color: #94a3b8; pointer-events: none; font-size: 1rem; }
+.search-wrap input { padding-left: 2.5rem; }
+
+/* ── No results ── */
+#no-results { display: none; }
+
+/* ── CTA section ── */
+.cta-section {
+    background: linear-gradient(130deg, #020617 0%, #0F172A 60%, #1E293B 100%);
+    position: relative; overflow: hidden;
+}
+
+/* ── Scrollbar hide ── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Enhanced Mobile Responsiveness ── */
+@media(max-width:640px) {
+    .page-hero .glow-a, .page-hero .glow-b { display:none; }
+    .page-hero h1 { font-size:1.75rem; }
+    .page-hero h1 span { font-size:2rem; }
+    .filter-bar .flex { gap:0.5rem; }
+    .filter-pill { padding:6px 12px; font-size:0.72rem; }
+    .search-wrap input { width:100%; }
+    .cta-section h2 { font-size:1.5rem; }
+    .cta-section .flex { flex-direction:column; }
+    .cta-section .flex a { width:100%; }
+    footer .grid { gap:1.5rem; }
+}
+@media(min-width:641px) and (max-width:768px) {
+    .filter-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+}
+/* Touch-friendly interactive elements */
+@media(hover:none)and(pointer:coarse){
+    .card-lift:hover { transform:none; box-shadow:none; }
+    .card-lift:active { transform:scale(0.98); }
+    .heart-btn:hover, .quickview-btn:hover { transform:none; }
+    .heart-btn:active { transform:scale(1.15); }
+    .quote-btn .ripple { display:none; }
+    .quote-btn:active { background:#0F172A; color:#fff; border-color:#0F172A; }
+}
+
+/* ── Fade-up animation ── */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.5s ease forwards; }
+
+/* ── Stat divider line ── */
+.stat-line { width: 1px; height: 40px; background: rgba(255,255,255,0.1); }
+
+@media (max-width: 768px) {
+    .filter-scroll { overflow-x: auto; padding-bottom: 4px; }
+}
+
+/* ── Spec chips on card ── */
+.spec-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.68rem; font-weight: 500; color: #64748b;
+    background: #f8fafc; border: 1px solid #eef1f5;
+    padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+}
+.spec-chip i { color: #C8A24F; font-size: 0.85rem; }
+
+/* ── Quick view button ── */
+.quickview-btn { transition: transform 0.18s ease, color 0.2s ease; }
+.quickview-btn:hover { transform: scale(1.12); color: #C8A24F; }
+
+/* ── Quote button ripple ── */
+.quote-btn { position: relative; isolation: isolate; }
+.quote-btn .ripple {
+    position: absolute; border-radius: 50%; background: rgba(200,162,79,0.45);
+    transform: scale(0); animation: ripple-anim 0.6s ease-out; pointer-events: none; z-index: 0;
+}
+@keyframes ripple-anim { to { transform: scale(3.5); opacity: 0; } }
+
+/* ── Scroll reveal ── */
+.product-card.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.55s cubic-bezier(.22,.61,.36,1), transform 0.55s cubic-bezier(.22,.61,.36,1); }
+.product-card.reveal.in-view { opacity: 1; transform: translateY(0); }
+
+/* ── Card-lift refinement ── */
+.card-lift { transition: transform 0.35s cubic-bezier(.22,.61,.36,1), box-shadow 0.35s cubic-bezier(.22,.61,.36,1); }
+
+/* ── Quick view modal ── */
+#quickview-modal {
+    position: fixed; inset: 0; z-index: 100; display: none;
+    align-items: center; justify-content: center; padding: 1.25rem;
+}
+#quickview-modal.open { display: flex; }
+#quickview-modal .qv-backdrop {
+    position: absolute; inset: 0; background: rgba(2,6,23,0.72); backdrop-filter: blur(4px);
+    opacity: 0; transition: opacity 0.3s ease;
+}
+#quickview-modal.open .qv-backdrop { opacity: 1; }
+#quickview-modal .qv-panel {
+    position: relative; background: white; border-radius: 1.25rem; max-width: 880px; width: 100%;
+    max-height: 88vh; overflow: hidden; display: grid; grid-template-columns: 1fr;
+    opacity: 0; transform: translateY(18px) scale(0.97);
+    transition: opacity 0.32s cubic-bezier(.22,.61,.36,1), transform 0.32s cubic-bezier(.22,.61,.36,1);
+    box-shadow: 0 30px 80px -10px rgba(2,6,23,0.45);
+}
+#quickview-modal.open .qv-panel { opacity: 1; transform: translateY(0) scale(1); }
+@media (min-width: 768px) {
+    #quickview-modal .qv-panel { grid-template-columns: 1fr 1fr; }
+}
+#quickview-modal .qv-img-wrap { position: relative; height: 280px; background: #FAF8F4; }
+@media (min-width: 768px) { #quickview-modal .qv-img-wrap { height: 100%; min-height: 420px; } }
+#quickview-modal .qv-body { padding: 2rem; overflow-y: auto; max-height: 88vh; }
+#quickview-modal .qv-close {
+    position: absolute; top: 14px; right: 14px; z-index: 5;
+    width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.92);
+    display: flex; align-items: center; justify-content: center; color: #0F172A;
+    transition: transform 0.18s ease, background 0.2s ease; cursor: pointer;
+}
+#quickview-modal .qv-close:hover { transform: rotate(90deg); background: #C8A24F; color: #0F172A; }
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,43 @@
+body { background-color: #F8F9FA; color: #333333; }
+.font-heading { font-family: 'Poppins', sans-serif; }
+
+/* Floating label form */
+.field-wrapper { position: relative; margin-bottom: 1.25rem; }
+.field-wrapper input, .field-wrapper select, .field-wrapper textarea {
+    padding-top: 22px; padding-bottom: 8px;
+    background: #FFFFFF; border: 1.5px solid #E2E8F0;
+    border-radius: 10px; width: 100%; font-size: 14px;
+    padding-left: 16px; padding-right: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+.field-wrapper label {
+    position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+    font-size: 13px; color: #94A3B8; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase;
+    pointer-events: none; transition: all 0.2s ease;
+}
+.field-wrapper.textarea-wrap label { top: 18px; transform: none; }
+.field-wrapper input:focus, .field-wrapper select:focus, .field-wrapper textarea:focus {
+    border-color: #C8A24F; box-shadow: 0 0 0 3px rgba(200,162,79,0.12);
+}
+.field-wrapper input:focus + label, .field-wrapper input:not(:placeholder-shown) + label,
+.field-wrapper select:focus + label, .field-wrapper select:valid + label,
+.field-wrapper textarea:focus + label, .field-wrapper textarea:not(:placeholder-shown) + label {
+    top: 8px; transform: none; font-size: 10px; color: #C8A24F;
+}
+
+/* Custom date input styling */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.6;
+    transition: 0.2s;
+}
+input[type="date"]:focus::-webkit-calendar-picker-indicator {
+    opacity: 1;
+}
+
+.btn-gold {
+    background: linear-gradient(135deg, #C8A24F 0%, #D4B572 50%, #C8A24F 100%);
+    background-size: 200% 200%; transition: all 0.3s ease;
+}
+.btn-gold:hover { background-position: 100% 50%; transform: translateY(-2px); box-shadow: 0 4px 24px -2px rgba(200, 162, 79, 0.45); }

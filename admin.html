@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIRAR Admin Portal</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Firebase SDKs (compat) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#0F172A',
+                            navylight: '#1E293B',
+                            dark: '#020617',
+                            gold: '#C8A24F',
+                            goldlight: '#D4B572',
+                            golddark: '#A6833B',
+                            slate: '#1E293B',
+                            slatelight: '#334155',
+                            cream: '#FAF8F4',
+                            offwhite: '#F8F9FA'
+                        },
+                        status: {
+                            success: '#10B981',
+                            warning: '#F59E0B',
+                            danger: '#EF4444',
+                            info: '#3B82F6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif']
+                    },
+                    boxShadow: {
+                        'glass': '0 4px 24px -2px rgba(200, 162, 79, 0.08), 0 1px 3px rgba(0, 0, 0, 0.12)',
+                        'premium': '0 10px 40px -10px rgba(15, 23, 42, 0.25)',
+                        'card': '0 2px 12px rgba(200, 162, 79, 0.06)',
+                        'lift': '0 20px 60px -10px rgba(15, 23, 42, 0.3)',
+                        'gold': '0 4px 24px -2px rgba(200, 162, 79, 0.35)',
+                        'glow': '0 0 20px rgba(200, 162, 79, 0.15)',
+                        'glow-strong': '0 0 30px rgba(200, 162, 79, 0.3)',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'slide-up': 'slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="js/translations.js"></script>
+    <script src="js/lang.js"></script>
+    <link rel="stylesheet" href="css/girar_admin.css">
+    <style>
+        /* Mobile sidebar toggle */
+        @media(max-width:1023px) {
+            #sidebar-overlay {
+                display:none;position:fixed;inset:0;
+                background:rgba(2,6,23,0.7);backdrop-filter:blur(4px);
+                z-index:45;transition:opacity 0.3s ease;opacity:0;
+            }
+            #sidebar-overlay.open { display:block;opacity:1; }
+            aside {
+                position:fixed;left:-270px;top:0;height:100vh;
+                transition:left 0.35s cubic-bezier(0.16,1,0.3,1);z-index:50;
+            }
+            aside.open { left:0; }
+            .topbar-search { display:none!important; }
+            #mobile-sidebar-btn { display:flex!important; }
+            .glass-card { overflow-x:auto; }
+            main { padding:1rem!important; }
+            main .glass-card table { min-width:700px; }
+        }
+        @media(min-width:1024px) {
+            #sidebar-overlay,#mobile-sidebar-btn { display:none!important; }
+        }
+        /* Touch targets */
+        @media(hover:none)and(pointer:coarse){
+            .glass-card:hover { transform:none; box-shadow:none; }
+            .glass-card:active { transform:scale(0.99); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-gold selection:text-brand-navy overflow-hidden">
+
+    <!-- LOGIN OVERLAY -->
+    <div id="login-view" class="fixed inset-0 z-[100] flex items-center justify-center bg-brand-navy/95 backdrop-blur-xl transition-all duration-500">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-gold/8 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-gold/5 rounded-full blur-[120px]"></div>
+        </div>
+        
+        <div class="glass-panel p-10 rounded-2xl w-full max-w-sm flex flex-col items-center relative z-10 animate-slide-up shadow-glow">
+            <a href="index.html" class="w-16 h-16 bg-gradient-to-br from-brand-gold to-brand-golddark rounded-xl flex items-center justify-center mb-6 shadow-glow-strong hover:scale-105 transition-transform">
+                <span class="font-heading font-bold text-brand-navy text-3xl leading-none">G</span>
+            </a>
+            <h1 class="font-heading font-bold text-2xl text-white mb-2 tracking-wide" data-i18n="adm.title">GIRAR Admin</h1>
+            <p class="text-sm text-slate-400 mb-8 text-center font-light" data-i18n="adm.subtitle">Secure access portal</p>
+            
+            <form id="login-form" class="w-full flex flex-col gap-5">
+                <div class="relative group">
+                    <i class="ph ph-envelope-simple absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg group-focus-within:text-brand-gold transition-colors"></i>
+                    <input type="email" id="admin-email" placeholder="Admin email" data-i18n-ph="adm.email" class="w-full bg-brand-navy/50 border border-slate-700 rounded-xl py-3.5 pl-12 pr-4 text-sm text-white focus:border-brand-gold transition-colors backdrop-blur-md" required>
+                </div>
+                <div class="relative group">
+                    <i class="ph ph-lock-key absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg group-focus-within:text-brand-gold transition-colors"></i>
+                    <input type="password" id="admin-password" placeholder="Password" data-i18n-ph="adm.pass" class="w-full bg-brand-navy/50 border border-slate-700 rounded-xl py-3.5 pl-12 pr-4 text-sm text-white focus:border-brand-gold transition-colors backdrop-blur-md" required>
+                </div>
+                <p id="error-message" class="text-status-danger text-xs font-medium flex items-center gap-1.5 hidden">
+                    <i class="ph-fill ph-warning-circle"></i> <span data-i18n="adm.invalid">Invalid credentials</span>
+                </p>
+                <button type="submit" class="w-full bg-brand-gold hover:bg-brand-goldlight text-brand-navy font-bold py-3.5 rounded-xl transition-all duration-300 shadow-glow hover:shadow-glow-strong flex justify-center items-center gap-2 mt-2">
+                    <span data-i18n="adm.auth">Authenticate</span> <i class="ph-bold ph-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN APP WRAPPER -->
+    <div id="dashboard-view" class="h-screen w-full opacity-0 hidden transition-opacity duration-700">
+        
+        <!-- SIDEBAR -->
+        <aside class="w-64 h-full glass-panel flex flex-col shrink-0 z-40 border-r border-slate-800">
+            <div class="h-20 flex items-center px-6 border-b border-slate-800 shrink-0">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 bg-brand-gold rounded-lg flex items-center justify-center group-hover:shadow-glow transition-all">
+                        <span class="font-heading font-bold text-brand-navy text-lg leading-none">G</span>
+                    </div>
+                    <span class="font-heading font-bold text-white tracking-widest text-lg uppercase">Girar</span>
+                </a>
+            </div>
+
+            <div class="flex-1 overflow-y-auto py-8 px-4 flex flex-col gap-2">
+                <div class="px-4 text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-2">Dashboard</div>
+                
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-brand-gold/10 text-brand-gold font-medium text-sm border border-brand-gold/20 transition-all">
+                    <i class="ph-fill ph-squares-four text-lg"></i> <span data-i18n="adm.overview">Overview</span>
+                </a>
+                
+                <div class="px-4 mt-8">
+                    <div class="lang-pill">
+                        <button onclick="setLang('en')" data-lang-btn="en" class="lang-active">EN</button>
+                        <button onclick="setLang('am')" data-lang-btn="am">አማ</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 border-t border-slate-800">
+                <button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-status-danger/10 hover:text-status-danger hover:border-status-danger/20 border border-transparent transition-all font-medium text-sm">
+                    <i class="ph ph-sign-out text-lg"></i> <span data-i18n="adm.disconnect">Disconnect</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="flex-1 flex flex-col h-full overflow-hidden relative">
+            
+            <!-- TOPBAR -->
+            <header class="h-20 glass-panel border-b border-slate-800 flex items-center justify-between px-4 lg:px-8 z-30 shrink-0">
+                <div class="flex items-center gap-3">
+                    <button id="mobile-sidebar-btn" class="lg:hidden w-10 h-10 rounded-xl bg-brand-navylight border border-slate-700 flex items-center justify-center text-white" onclick="toggleSidebar()" aria-label="Open menu" style="display:none">
+                        <i class="ph ph-list text-xl"></i>
+                    </button>
+                    <div class="topbar-search flex items-center bg-brand-navylight border border-slate-700 rounded-xl px-4 py-2.5 w-full max-w-md focus-within:border-brand-gold focus-within:ring-1 focus-within:ring-brand-gold/50 transition-all shadow-inner">
+                        <i class="ph ph-magnifying-glass text-slate-400 text-lg mr-3"></i>
+                        <input type="text" data-i18n-ph="adm.search" placeholder="Search IDs, emails, or names..." class="bg-transparent border-none outline-none text-sm w-full text-white placeholder-slate-500">
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-6">
+                    <button class="relative text-slate-400 hover:text-white transition-colors">
+                        <i class="ph ph-bell text-xl"></i>
+                        <span class="absolute -top-1 -right-1 w-2 h-2 bg-brand-gold rounded-full shadow-[0_0_8px_rgba(200,162,79,0.8)]"></span>
+                    </button>
+                    <div class="h-6 w-px bg-slate-700"></div>
+                    <div class="flex items-center gap-3">
+                        <div class="flex flex-col items-end hidden md:flex">
+                            <span class="text-white text-sm font-medium">Admin Master</span>
+                            <span class="text-brand-gold text-[10px] tracking-widest uppercase">Superuser</span>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-slate-700 to-slate-600 flex items-center justify-center border-2 border-slate-500 shadow-sm">
+                            <i class="ph-fill ph-user text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Mobile sidebar overlay -->
+            <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+            <!-- SCROLLABLE DASHBOARD -->
+            <main class="flex-1 overflow-y-auto p-8 relative z-10">
+                
+                <!-- HEADER -->
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-4 animate-slide-up">
+                    <div>
+                        <h1 class="font-heading font-bold text-3xl text-white tracking-tight" data-i18n="adm.overview">System Overview</h1>
+                        <p class="text-sm text-slate-400 mt-1 font-light" data-i18n="adm.overviewSub">Real-time metrics and recent activities</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button class="glass-card px-4 py-2.5 rounded-lg text-sm font-medium text-white hover:text-brand-gold flex items-center gap-2">
+                            <i class="ph ph-download-simple"></i> <span data-i18n="adm.export">Export</span>
+                        </button>
+                        <button class="bg-brand-gold hover:bg-brand-goldlight text-brand-navy px-5 py-2.5 rounded-lg text-sm font-bold transition-all shadow-glow hover:shadow-glow-strong flex items-center gap-2">
+                            <i class="ph-bold ph-plus"></i> <span data-i18n="adm.newBook">New Booking</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- DATA TABLE -->
+                <div class="glass-card rounded-2xl overflow-hidden animate-slide-up delay-4 flex flex-col">
+                    <div class="p-6 border-b border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-900/40">
+                        <div>
+                            <h2 class="font-heading font-semibold text-lg text-white" data-i18n="adm.recent">Recent Applications</h2>
+                            <p class="text-xs text-slate-400 mt-1" data-i18n="adm.recentSub">Latest booking entries requiring attention or tracking.</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="px-3 py-1.5 border border-slate-700 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors bg-brand-navy"><i class="ph ph-funnel mr-1"></i> <span data-i18n="adm.filter">Filter</span></button>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[900px]">
+                            <thead>
+                                <tr class="bg-brand-navy/60 text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500 border-b border-slate-800">
+                                    <th class="px-6 py-4" data-i18n="adm.colId">Booking ID</th>
+                                    <th class="px-6 py-4" data-i18n="adm.colClient">Client</th>
+                                    <th class="px-6 py-4" data-i18n="adm.colContact">Contact</th>
+                                    <th class="px-6 py-4 text-center">Time</th>
+                                    <th class="px-6 py-4" data-i18n="adm.colStatus">Status</th>
+                                    <th class="px-6 py-4 text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookings-tbody" class="text-sm font-medium divide-y divide-slate-800/50">
+                                <tr>
+                                    <td colspan="7" class="px-6 py-20 text-center">
+                                        <div class="flex flex-col items-center gap-4">
+                                            <div class="w-20 h-20 rounded-full bg-slate-800/60 border border-slate-700 flex items-center justify-center">
+                                                <i class="ph ph-calendar-slash text-4xl text-slate-500"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-white font-semibold text-base font-heading" data-i18n="adm.empty">No bookings yet</p>
+                                                <p class="text-slate-500 text-sm mt-1 font-light" data-i18n="adm.emptySub">Booking requests submitted from the site will appear here.</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="p-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-500 bg-slate-900/40">
+                        <span id="booking-count">0 bookings total</span>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="js/girar_admin.js"></script>
+    <script>
+        /* Mobile sidebar toggle */
+        function toggleSidebar() {
+            const sidebar = document.querySelector('aside');
+            const overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('open');
+        }
+        /* Close sidebar on resize to desktop */
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024) {
+                document.querySelector('aside')?.classList.remove('open');
+                document.getElementById('sidebar-overlay')?.classList.remove('open');
+            }
+        });
+    </script>
+</html>

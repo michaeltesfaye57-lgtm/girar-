@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products | GIRAR IMPORT</title>
+    <meta name="description" content="Browse GIRAR Import's full collection of premium furniture, electronics, lighting, and home goods sourced from Dubai, Turkey, and Europe.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { DEFAULT: '#0F172A', light: '#1E293B', dark: '#020617' },
+                        gold: { DEFAULT: '#C8A24F', light: '#D4B572', dark: '#A6833B' },
+                        charcoal: '#333333',
+                        shell: '#F8F9FA',
+                        cream: '#FAF8F4',
+                        emerald: '#0F9D58'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    boxShadow: {
+                        'premium': '0 10px 40px -10px rgba(15, 23, 42, 0.12)',
+                        'gold': '0 4px 24px -2px rgba(200, 162, 79, 0.45)',
+                        'card': '0 2px 12px rgba(15, 23, 42, 0.06)',
+                        'lift': '0 20px 60px -10px rgba(15, 23, 42, 0.18)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="js/translations.js"></script>
+    <script src="js/lang.js"></script>
+    <link rel="stylesheet" href="css/girar_products.css">
+</head>
+<body class="antialiased selection:bg-gold selection:text-white">
+
+    <!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+    <nav class="w-full z-50 py-4 px-6 lg:px-12 bg-navy text-white border-b border-white/10 shadow-lg">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-gold rounded-sm flex items-center justify-center transform group-hover:rotate-45 transition-transform duration-500">
+                    <span class="font-heading font-bold text-navy text-xl transform group-hover:-rotate-45 transition-transform duration-500">G</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-heading font-bold text-xl tracking-wider leading-none">GIRAR</span>
+                    <span class="text-[10px] tracking-[0.2em] text-gold uppercase font-medium">Import</span>
+                </div>
+            </a>
+
+            <!-- Desktop nav -->
+            <div class="hidden lg:flex items-center gap-8 font-medium text-sm">
+                <a href="index.html" class="hover:text-gold transition-colors" data-i18n="nav.home">Home</a>
+                <a href="index.html#about" class="hover:text-gold transition-colors" data-i18n="nav.about">About</a>
+                <a href="products.html" class="text-gold border-b border-gold pb-0.5">Products</a>
+                <a href="index.html#services" class="hover:text-gold transition-colors" data-i18n="nav.services">Services</a>
+                <a href="index.html#projects" class="hover:text-gold transition-colors" data-i18n="nav.gallery">Gallery</a>
+                <a href="index.html#contact" class="hover:text-gold transition-colors" data-i18n="nav.contact">Contact</a>
+            </div>
+
+            <!-- Right actions -->
+            <div class="flex items-center gap-4">
+                <a href="booking.html" class="hidden md:inline-flex items-center gap-2 btn-gold text-navy font-semibold px-6 py-2.5 rounded-full shadow-gold">
+                    <span data-i18n="nav.cta">Request Quote</span>
+                    <i class="ph ph-arrow-right font-bold"></i>
+                </a>
+                <div class="lang-pill ml-2">
+                    <button onclick="setLang('en')" data-lang-btn="en" class="lang-active">EN</button>
+                    <button onclick="setLang('am')" data-lang-btn="am">አማ</button>
+                </div>
+                <button id="mobile-menu-btn" class="lg:hidden text-2xl p-2 focus:outline-none focus:text-gold" aria-label="Open menu">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="lg:hidden absolute top-full left-0 w-full bg-navy/97 backdrop-blur-xl border-t border-white/10 shadow-2xl px-6 py-4">
+            <a href="index.html" class="block py-3.5 border-b border-white/10 hover:text-gold transition-colors text-sm min-h-[44px] flex items-center" data-i18n="nav.m.home">Home</a>
+            <a href="index.html#about" class="block py-3.5 border-b border-white/10 hover:text-gold transition-colors text-sm min-h-[44px] flex items-center" data-i18n="nav.m.about">About Us</a>
+            <a href="products.html" class="block py-3.5 border-b border-white/10 text-gold text-sm min-h-[44px] flex items-center" data-i18n="nav.m.products">Products</a>
+            <a href="index.html#services" class="block py-3.5 border-b border-white/10 hover:text-gold transition-colors text-sm min-h-[44px] flex items-center" data-i18n="nav.m.services">Import Services</a>
+            <a href="index.html#projects" class="block py-3.5 border-b border-white/10 hover:text-gold transition-colors text-sm min-h-[44px] flex items-center" data-i18n="nav.m.gallery">Gallery</a>
+            <a href="index.html#contact" class="block py-3.5 border-b border-white/10 hover:text-gold transition-colors text-sm min-h-[44px] flex items-center" data-i18n="nav.m.contact">Contact</a>
+            <a href="booking.html" class="mt-4 btn-gold text-navy font-semibold text-center py-3.5 rounded-lg w-full block text-sm min-h-[48px]">Request Quote</a>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════ PAGE HERO ═══════════════════════ -->
+    <section class="page-hero py-14 lg:py-20 px-6">
+        <div class="glow-a"></div>
+        <div class="glow-b"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+
+            <!-- Breadcrumb -->
+            <nav class="flex items-center gap-2 text-xs text-white/40 mb-7">
+                <a href="index.html" class="hover:text-gold transition-colors">Home</a>
+                <i class="ph ph-caret-right text-[10px]"></i>
+                <span class="text-gold font-medium">All Products</span>
+            </nav>
+
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+                <div class="max-w-xl">
+                    <span class="section-label block mb-3">Our Full Collection</span>
+                    <h1 class="font-heading text-4xl lg:text-5xl font-bold text-white leading-[1.1] mb-4">
+                        Premium Imported<br>
+                        <span class="font-serif italic text-gold text-5xl lg:text-6xl">Products</span>
+                    </h1>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Curated selections from Dubai, Turkey, and Europe — furniture, electronics, lighting, and home goods delivered directly to Ethiopia.
+                    </p>
+                </div>
+
+                <!-- Quick stats -->
+                <div class="flex items-center gap-6 lg:gap-10 shrink-0">
+                    <div class="text-center">
+                        <div class="font-heading font-bold text-3xl text-gold">24+</div>
+                        <div class="text-gray-500 text-[10px] uppercase tracking-[0.18em] mt-1">Products</div>
+                    </div>
+                    <div class="stat-line"></div>
+                    <div class="text-center">
+                        <div class="font-heading font-bold text-3xl text-gold">5</div>
+                        <div class="text-gray-500 text-[10px] uppercase tracking-[0.18em] mt-1">Categories</div>
+                    </div>
+                    <div class="stat-line"></div>
+                    <div class="text-center">
+                        <div class="font-heading font-bold text-3xl text-gold">3</div>
+                        <div class="text-gray-500 text-[10px] uppercase tracking-[0.18em] mt-1">Origins</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════ FILTER BAR ═══════════════════════ -->
+    <div class="filter-bar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 py-4">
+            <div class="flex flex-col md:flex-row gap-4 md:items-center justify-between">
+
+                <!-- Category Pills -->
+                <div class="filter-scroll flex gap-2 flex-nowrap overflow-x-auto no-scrollbar">
+                    <button class="filter-pill active" data-filter="all" onclick="filterCategory(this,'all')">
+                        <i class="ph ph-squares-four text-sm"></i> All
+                    </button>
+                    <button class="filter-pill" data-filter="furniture" onclick="filterCategory(this,'furniture')">
+                        <i class="ph ph-couch text-sm"></i> Furniture
+                    </button>
+                    <button class="filter-pill" data-filter="electronics" onclick="filterCategory(this,'electronics')">
+                        <i class="ph ph-television text-sm"></i> Electronics
+                    </button>
+                    <button class="filter-pill" data-filter="lighting" onclick="filterCategory(this,'lighting')">
+                        <i class="ph ph-lamp text-sm"></i> Lighting & Decor
+                    </button>
+                    <button class="filter-pill" data-filter="office" onclick="filterCategory(this,'office')">
+                        <i class="ph ph-buildings text-sm"></i> Office & Hotel
+                    </button>
+                    <button class="filter-pill" data-filter="appliances" onclick="filterCategory(this,'appliances')">
+                        <i class="ph ph-cooking-pot text-sm"></i> Appliances
+                    </button>
+                </div>
+
+                <!-- Search + Origin filter -->
+                <div class="flex items-center gap-3 shrink-0">
+                    <div class="search-wrap">
+                        <i class="ph ph-magnifying-glass s-icon"></i>
+                        <input type="text" id="search-input" placeholder="Search products…"
+                            class="w-44 lg:w-52 pl-9 pr-4 py-2 rounded-full border border-gray-200 text-sm bg-white focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/15 transition-all">
+                    </div>
+                    <select id="origin-filter" onchange="filterOrigin(this.value)"
+                        class="px-4 py-2 rounded-full border border-gray-200 text-sm bg-white focus:outline-none focus:border-gold cursor-pointer text-slate-600 transition-all">
+                        <option value="all">🌍 All Origins</option>
+                        <option value="dubai">🇦🇪 Dubai</option>
+                        <option value="turkey">🇹🇷 Turkey</option>
+                        <option value="europe">🇪🇺 Europe</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Result count -->
+            <div class="mt-3 flex items-center gap-2">
+                <span class="text-gray-400 text-xs">Showing</span>
+                <span id="results-count" class="count-badge">24 products</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════ PRODUCTS GRID ═══════════════════════ -->
+    <main class="max-w-7xl mx-auto px-6 lg:px-12 py-12">
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+            <!-- ─────────────────── FURNITURE ─────────────────── -->
+
+            <!-- 1 · Istanbul Velvet Sofa Set -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="furniture" data-origin="turkey" data-name="istanbul velvet sofa set">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Istanbul Velvet Sofa Set" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/tr.png" alt="Turkey" class="w-4 h-3 rounded-sm"> Turkey
+                    </div>
+                    <span class="absolute bottom-3 left-3 tag-best text-[10px] font-bold px-2.5 py-0.5 rounded-full">BESTSELLER</span>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Living Room</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Istanbul Velvet Sofa Set</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Luxurious 3-piece velvet sofa with gold accents, imported directly from premium Turkish manufacturers.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>240 × 95 × 85 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>3–4 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2 · Nordic King Bedroom Set -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="furniture" data-origin="europe" data-name="nordic king bedroom set">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Nordic King Bedroom Set" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/se.png" alt="Sweden" class="w-4 h-3 rounded-sm"> Europe
+                    </div>
+                    <span class="absolute bottom-3 left-3 tag-new text-[10px] font-bold px-2.5 py-0.5 rounded-full">NEW</span>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Bedroom</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Nordic King Bedroom Set</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Minimalist Scandinavian king bed with matching side tables and wardrobe, crafted from solid oak.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>King 180×200 cm set</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>5–6 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3 · Dubai Marble Center Table -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="furniture" data-origin="dubai" data-name="dubai marble center table">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Dubai Marble Center Table" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/ae.png" alt="UAE" class="w-4 h-3 rounded-sm"> Dubai
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Living Room</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Dubai Marble Center Table</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Hand-crafted marble tabletop on a brushed gold stainless steel base. A bold statement piece.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>120 × 65 × 45 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>2–3 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 · Italian Executive Mahogany Desk -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="furniture" data-origin="europe" data-name="italian executive mahogany desk">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Italian Executive Mahogany Desk" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/it.png" alt="Italy" class="w-4 h-3 rounded-sm"> Europe
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Office Furniture</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Italian Executive Mahogany Desk</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Premium solid wood executive desk with leather inlay and integrated cable management system.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>180 × 90 × 76 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>4–5 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5 · Bosphorus Dining Table Set -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="furniture" data-origin="turkey" data-name="bosphorus dining table set">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Bosphorus Dining Table Set" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/tr.png" alt="Turkey" class="w-4 h-3 rounded-sm"> Turkey
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Dining Room</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Bosphorus Dining Table Set</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">8-seater extendable walnut dining table with velvet upholstered chairs in rich earth tones.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>220 × 100 cm, 8 chairs</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>4–6 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 6 · Royal Ottoman Armchair -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="furniture" data-origin="turkey" data-name="royal ottoman armchair">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Royal Ottoman Armchair" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/tr.png" alt="Turkey" class="w-4 h-3 rounded-sm"> Turkey
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Living Room</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Royal Ottoman Armchair</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Hand-carved solid walnut frame with premium velvet upholstery. Available in 6 signature colors.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>85 × 80 × 95 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>3 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ─────────────────── ELECTRONICS ─────────────────── -->
+
+            <!-- 7 · Samsung Crystal UHD 85" -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="electronics" data-origin="dubai" data-name="samsung crystal uhd 85 tv">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Samsung Crystal UHD 85 inch TV" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/ae.png" alt="UAE" class="w-4 h-3 rounded-sm"> Dubai
+                    </div>
+                    <span class="absolute bottom-3 left-3 tag-hot text-[10px] font-bold px-2.5 py-0.5 rounded-full">HOT</span>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Smart TV & Displays</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Samsung Crystal UHD 85"</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">85-inch 4K Crystal UHD Smart TV with Tizen OS, Alexa built-in, and an ultra-slim bezel design.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>190 × 11 × 110 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>1–2 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 8 · Philips Premium Soundbar -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="electronics" data-origin="europe" data-name="philips premium soundbar system">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Philips Premium Soundbar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/nl.png" alt="Netherlands" class="w-4 h-3 rounded-sm"> Europe
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Audio & Sound</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Philips Premium Soundbar System</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">7.1.2 Dolby Atmos soundbar with wireless subwoofer, DTS:X, and HDMI eARC for cinema-grade audio.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>120 × 6 × 14 cm + sub</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>1–2 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ─────────────────── LIGHTING & DECOR ─────────────────── -->
+
+            <!-- 9 · Emirates Crystal Chandelier -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="lighting" data-origin="dubai" data-name="emirates crystal chandelier">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1505693314120-0d443867891c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Emirates Crystal Chandelier" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/ae.png" alt="UAE" class="w-4 h-3 rounded-sm"> Dubai
+                    </div>
+                    <span class="absolute bottom-3 left-3 tag-best text-[10px] font-bold px-2.5 py-0.5 rounded-full">BESTSELLER</span>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Lighting</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Emirates Crystal Chandelier</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Exquisite multi-tier crystal chandelier designed for grand entryways and luxury dining rooms.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>Ø 90 × 110 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>3–4 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 10 · Turkish Mosaic Floor Lamp -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="lighting" data-origin="turkey" data-name="turkish mosaic floor lamp">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Turkish Mosaic Floor Lamp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/tr.png" alt="Turkey" class="w-4 h-3 rounded-sm"> Turkey
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Lighting</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Turkish Mosaic Floor Lamp</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Handmade artisan mosaic glass floor lamp with intricate geometric patterns and a warm ambient glow.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>45 × 45 × 165 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>2–3 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 11 · Venice Pendant Light Set -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="lighting" data-origin="europe" data-name="venice pendant light set">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Venice Pendant Light Set" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/it.png" alt="Italy" class="w-4 h-3 rounded-sm"> Europe
+                    </div>
+                    <span class="absolute bottom-3 left-3 tag-new text-[10px] font-bold px-2.5 py-0.5 rounded-full">NEW</span>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Lighting</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Venice Pendant Light Set</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Italian hand-blown glass pendant lights in a set of three. Perfect over dining tables and kitchen islands.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>Set of 3, Ø 25 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>3 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 12 · Dubai Gold-Frame Mirror -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="lighting" data-origin="dubai" data-name="dubai gold frame arch mirror">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Dubai Gold Frame Mirror" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/ae.png" alt="UAE" class="w-4 h-3 rounded-sm"> Dubai
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Decor & Mirrors</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Dubai Gold-Frame Arch Mirror</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Oversized arch mirror with 24K gold-leafed ornate frame. Elevates any entryway or living space.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>90 × 4 × 180 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>2–3 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ─────────────────── OFFICE & HOTEL ─────────────────── -->
+
+            <!-- 13 · Ergonomic Executive Chair -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="office" data-origin="europe" data-name="ergonomic executive leather chair">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1598300056393-4aee31d8a31b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Ergonomic Executive Chair" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/de.png" alt="Germany" class="w-4 h-3 rounded-sm"> Europe
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Office Seating</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Ergonomic Executive Chair</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Full-leather executive chair with lumbar support, adjustable armrests, and 8-hour comfort rating.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>70 × 70 × 120 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>2 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 14 · Hotel Lobby Reception Desk -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="office" data-origin="dubai" data-name="hotel lobby reception desk">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Hotel Lobby Reception Desk" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/ae.png" alt="UAE" class="w-4 h-3 rounded-sm"> Dubai
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Hotel & Lobby</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Hotel Lobby Reception Desk</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Bespoke curved reception desk with backlit marble panel, gold trim, and integrated storage cabinets.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>300 × 80 × 110 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>6–8 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 15 · Premium Conference Table -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="office" data-origin="europe" data-name="premium boardroom conference table">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Premium Conference Table" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/de.png" alt="Germany" class="w-4 h-3 rounded-sm"> Europe
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Boardroom</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Premium Boardroom Conference Table</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">12-seat conference table with walnut veneer, built-in power modules, and cable management tray.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>420 × 140 × 75 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>5–6 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ─────────────────── APPLIANCES ─────────────────── -->
+
+            <!-- 16 · European Smart Multi-Door Fridge -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="appliances" data-origin="europe" data-name="european smart multi door fridge">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="European Smart Multi-Door Fridge" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/de.png" alt="Germany" class="w-4 h-3 rounded-sm"> Europe
+                    </div>
+                    <span class="absolute bottom-3 left-3 tag-best text-[10px] font-bold px-2.5 py-0.5 rounded-full">BESTSELLER</span>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Kitchen Appliances</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">European Smart Multi-Door Fridge</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Energy-efficient multi-door refrigerator with smart cooling technology and a digital touch display.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>91 × 73 × 178 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>2–3 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 17 · Miele Built-in Washing Machine -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="appliances" data-origin="europe" data-name="miele built in washing machine">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Miele Built-in Washing Machine" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/de.png" alt="Germany" class="w-4 h-3 rounded-sm"> Europe
+                    </div>
+                    <span class="absolute bottom-3 left-3 tag-new text-[10px] font-bold px-2.5 py-0.5 rounded-full">NEW</span>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Laundry Appliances</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Miele Built-in Washing Machine</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">10kg TwinDos drum with honeycomb interior, 1600 RPM spin, and a 20-year motor guarantee.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>60 × 64 × 85 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>3 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 18 · Bosch Built-in Dishwasher -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="appliances" data-origin="europe" data-name="bosch built in dishwasher">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Bosch Built-in Dishwasher" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/de.png" alt="Germany" class="w-4 h-3 rounded-sm"> Europe
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Kitchen Appliances</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Bosch Built-in Dishwasher</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">14-place setting capacity, EcoSilence Drive motor under 44dB, with auto-open dry and home connect.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>60 × 60 × 82 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>2–3 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 19 · Milano Leather Recliner -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="furniture" data-origin="europe" data-name="milano leather recliner">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Milano Leather Recliner" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/it.png" alt="Italy" class="w-4 h-3 rounded-sm"> Europe
+                    </div>
+                    <span class="absolute bottom-3 left-3 tag-new text-[10px] font-bold px-2.5 py-0.5 rounded-full">NEW</span>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Living Room</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Milano Leather Recliner</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Top-grain Italian leather power recliner with adjustable headrest and a USB charging port built into the armrest.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>90 × 95 × 105 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>3–4 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 20 · LG OLED Cinema TV 77" -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="electronics" data-origin="dubai" data-name="lg oled cinema tv 77">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1601944177325-f8867652837f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="LG OLED Cinema TV" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/ae.png" alt="UAE" class="w-4 h-3 rounded-sm"> Dubai
+                    </div>
+                    <span class="absolute bottom-3 left-3 tag-best text-[10px] font-bold px-2.5 py-0.5 rounded-full">BESTSELLER</span>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Smart TV & Displays</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">LG OLED Cinema TV 77"</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Self-lit OLED panel with webOS, Dolby Vision IQ, and a 4-side cinema screen design that nearly vanishes into the wall.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>172 × 5 × 99 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>1–2 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 21 · Sony Home Theatre Projector -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="electronics" data-origin="europe" data-name="sony home theatre projector">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1626387346567-68d0db8b0fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Sony Home Theatre Projector" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/de.png" alt="Germany" class="w-4 h-3 rounded-sm"> Europe
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Audio & Sound</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Sony Home Theatre Projector</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Native 4K HDR laser projector with 2600 lumens, motorised lens, and a 20,000-hour light source for cinema nights at home.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>47 × 18 × 47 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>2 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 22 · Marrakech Brass Wall Sconce -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="lighting" data-origin="turkey" data-name="marrakech brass wall sconce">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1540932239986-30128078f3c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Marrakech Brass Wall Sconce" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/tr.png" alt="Turkey" class="w-4 h-3 rounded-sm"> Turkey
+                    </div>
+                    <span class="absolute bottom-3 left-3 tag-new text-[10px] font-bold px-2.5 py-0.5 rounded-full">NEW</span>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Lighting</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Marrakech Brass Wall Sconce</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Hand-hammered solid brass sconces sold in pairs, casting warm filtered light through pierced geometric panels.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>Set of 2, 20×12×30 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>2 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 23 · Modular Hotel Wardrobe System -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="office" data-origin="dubai" data-name="modular hotel wardrobe system">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Modular Hotel Wardrobe System" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/ae.png" alt="UAE" class="w-4 h-3 rounded-sm"> Dubai
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Hotel & Lobby</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Modular Hotel Wardrobe System</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Oak-veneer modular wardrobe units with soft-close hinges, a built-in safe compartment, and a fully concealed luggage rack.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>240 × 60 × 220 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>5–7 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 24 · Smeg Retro Kitchen Range -->
+            <div class="product-card card-lift bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-card group"
+                 data-category="appliances" data-origin="europe" data-name="smeg retro kitchen range">
+                <div class="relative h-56 overflow-hidden bg-cream">
+                    <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                         alt="Smeg Retro Kitchen Range" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute top-3 right-3 flex flex-col gap-2 z-10">
+                        <button class="heart-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="toggleHeart(this)" aria-label="Save to wishlist">
+                            <i class="ph ph-heart text-lg"></i>
+                        </button>
+                        <button class="quickview-btn bg-white/90 backdrop-blur-sm p-2 rounded-full text-gray-400 shadow-sm" onclick="openQuickView(this)" aria-label="Quick view">
+                            <i class="ph ph-eye text-lg"></i>
+                        </button>
+                    </div>
+                    <div class="origin-badge absolute top-3 left-3">
+                        <img src="https://flagcdn.com/w20/it.png" alt="Italy" class="w-4 h-3 rounded-sm"> Europe
+                    </div>
+                    <span class="absolute bottom-3 left-3 tag-hot text-[10px] font-bold px-2.5 py-0.5 rounded-full">HOT</span>
+                </div>
+                <div class="p-5">
+                    <div class="cat-tag mb-1.5">Kitchen Appliances</div>
+                    <h4 class="font-heading font-semibold text-sm text-navy mb-1.5 line-clamp-1">Smeg Retro Kitchen Range</h4>
+                    <p class="text-gray-500 text-xs mb-4 line-clamp-2">Dual-fuel retro-style range cooker with a 5-burner gas hob, fan-assisted oven, and a signature enamel finish in six colors.</p>
+                    <div class="specs-row flex items-center gap-3 mb-4 pt-3 border-t border-gray-100">
+                        <span class="spec-chip" title="Dimensions"><i class="ph ph-ruler"></i>90 × 60 × 90 cm</span>
+                        <span class="spec-chip" title="Lead time"><i class="ph ph-clock"></i>4 weeks</span>
+                    </div>
+                    <button onclick="goToQuote(this, event)" class="quote-btn relative overflow-hidden block w-full text-center py-2.5 border-2 border-navy text-navy rounded-xl hover:bg-navy hover:text-white transition-all duration-300 font-semibold text-xs">
+                        <span class="relative z-10 inline-flex items-center justify-center gap-1.5">Request Quote <i class="ph ph-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-0.5"></i></span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ── No Results ── -->
+        <div id="no-results" class="text-center py-24">
+            <div class="w-20 h-20 bg-cream rounded-full flex items-center justify-center mx-auto mb-5">
+                <i class="ph ph-magnifying-glass text-4xl text-gold"></i>
+            </div>
+            <h3 class="font-heading text-xl font-semibold text-navy mb-2">No products found</h3>
+            <p class="text-gray-500 text-sm mb-7">Try adjusting your search term or clearing the filters.</p>
+            <button onclick="resetFilters()" class="btn-gold text-navy font-bold px-8 py-3 rounded-full text-sm inline-flex items-center gap-2">
+                <i class="ph ph-arrow-counter-clockwise"></i> Clear All Filters
+            </button>
+        </div>
+    </main>
+
+    <!-- ═══════════════════════ CTA BANNER ═══════════════════════ -->
+    <section class="cta-section py-16 px-6">
+        <div class="absolute inset-0 opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="absolute top-0 right-0 w-96 h-96 bg-gold opacity-5 rounded-full filter blur-3xl transform translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-gold opacity-5 rounded-full filter blur-3xl transform -translate-x-1/2 translate-y-1/2 pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="section-label block mb-3">Custom Orders Welcome</span>
+            <h2 class="font-heading text-3xl lg:text-4xl font-bold text-white mb-4 leading-tight">
+                Can't find what you're looking for?
+            </h2>
+            <p class="text-gray-300 text-sm leading-relaxed mb-8 max-w-xl mx-auto">
+                We specialize in sourcing custom products from our global network. Book a personalized consultation and our experts will find exactly what you need.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="booking.html" class="btn-gold text-navy font-bold px-8 py-4 rounded-full inline-flex items-center justify-center gap-2 shadow-gold">
+                    <i class="ph ph-calendar-check text-lg"></i> Book a Consultation
+                </a>
+                <a href="index.html#contact" class="border-2 border-white/25 hover:border-gold hover:text-gold text-white font-medium px-8 py-4 rounded-full inline-flex items-center justify-center gap-2 transition-all duration-300">
+                    <i class="ph ph-chat-circle text-lg"></i> Contact Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+    <footer class="bg-navy-dark pt-16 pb-8 border-t border-white/5" style="background:#020617">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+
+                <div>
+                    <a href="index.html" class="flex items-center gap-2 mb-5">
+                        <div class="w-9 h-9 bg-gold rounded-sm flex items-center justify-center">
+                            <span class="font-heading font-bold text-navy text-lg">G</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-heading font-bold text-lg tracking-wider text-white leading-none">GIRAR</span>
+                            <span class="text-[9px] tracking-[0.2em] text-gold uppercase font-medium">Import</span>
+                        </div>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-5">Bringing high-quality furniture, electronics, and home goods from Dubai, Turkey, and Europe to Ethiopia.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-gold hover:text-navy transition-all duration-300" aria-label="Facebook"><i class="ph-fill ph-facebook-logo"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-gold hover:text-navy transition-all duration-300" aria-label="Instagram"><i class="ph-fill ph-instagram-logo"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-gold hover:text-navy transition-all duration-300" aria-label="Telegram"><i class="ph-fill ph-telegram-logo"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-semibold text-white text-sm mb-5">Company</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html#about" class="text-gray-400 hover:text-gold transition-colors text-xs flex items-center gap-2"><i class="ph ph-caret-right text-xs text-gold/60"></i>About Us</a></li>
+                        <li><a href="index.html#services" class="text-gray-400 hover:text-gold transition-colors text-xs flex items-center gap-2"><i class="ph ph-caret-right text-xs text-gold/60"></i>Import Services</a></li>
+                        <li><a href="index.html#projects" class="text-gray-400 hover:text-gold transition-colors text-xs flex items-center gap-2"><i class="ph ph-caret-right text-xs text-gold/60"></i>Projects & Gallery</a></li>
+                        <li><a href="index.html#contact" class="text-gray-400 hover:text-gold transition-colors text-xs flex items-center gap-2"><i class="ph ph-caret-right text-xs text-gold/60"></i>Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-semibold text-white text-sm mb-5">Categories</h4>
+                    <ul class="space-y-3">
+                        <li><a href="products.html?cat=furniture" class="text-gray-400 hover:text-gold transition-colors text-xs flex items-center gap-2"><i class="ph ph-caret-right text-xs text-gold/60"></i>Premium Furniture</a></li>
+                        <li><a href="products.html?cat=electronics" class="text-gray-400 hover:text-gold transition-colors text-xs flex items-center gap-2"><i class="ph ph-caret-right text-xs text-gold/60"></i>Electronics</a></li>
+                        <li><a href="products.html?cat=lighting" class="text-gray-400 hover:text-gold transition-colors text-xs flex items-center gap-2"><i class="ph ph-caret-right text-xs text-gold/60"></i>Lighting & Decor</a></li>
+                        <li><a href="products.html?cat=office" class="text-gray-400 hover:text-gold transition-colors text-xs flex items-center gap-2"><i class="ph ph-caret-right text-xs text-gold/60"></i>Office & Hotel</a></li>
+                        <li><a href="products.html?cat=appliances" class="text-gray-400 hover:text-gold transition-colors text-xs flex items-center gap-2"><i class="ph ph-caret-right text-xs text-gold/60"></i>Appliances</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-semibold text-white text-sm mb-5">Contact Info</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-map-pin text-gold text-sm mt-0.5 shrink-0"></i>
+                            <span class="text-gray-400 text-xs">Bole Road, Premium Plaza, 3rd Floor<br>Addis Ababa, Ethiopia</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-phone text-gold text-sm shrink-0"></i>
+                            <span class="text-gray-400 text-xs">+251 911 123 456</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-envelope text-gold text-sm shrink-0"></i>
+                            <span class="text-gray-400 text-xs">info@girarimport.com</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-clock text-gold text-sm shrink-0"></i>
+                            <span class="text-gray-400 text-xs">Mon – Sat: 9:00 AM – 6:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/8 pt-6 flex flex-col md:flex-row justify-between items-center gap-3">
+                <p class="text-gray-500 text-xs">&copy; <script>document.write(new Date().getFullYear())</script> GIRAR IMPORT. All rights reserved.</p>
+                <div class="flex gap-5">
+                    <a href="#" class="text-gray-500 hover:text-gold text-xs transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-gold text-xs transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════ PAGE TRANSITION OVERLAY ═══════════════════════ -->
+    <div id="page-transition">
+        <div class="pt-logo">
+            <div class="pt-mark">G</div>
+            <div class="pt-text">Preparing your quote…</div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════ QUICK VIEW MODAL ═══════════════════════ -->
+    <div id="quickview-modal">
+        <div class="qv-backdrop" onclick="closeQuickView()"></div>
+        <div class="qv-panel">
+            <button class="qv-close" onclick="closeQuickView()" aria-label="Close quick view"><i class="ph ph-x text-lg"></i></button>
+            <div class="qv-img-wrap">
+                <img id="qv-img" src="" alt="" class="w-full h-full object-cover">
+                <div id="qv-origin" class="origin-badge absolute top-3 left-3"></div>
+            </div>
+            <div class="qv-body">
+                <div id="qv-cat" class="cat-tag mb-2"></div>
+                <h3 id="qv-title" class="font-heading text-2xl font-bold text-navy mb-3"></h3>
+                <p id="qv-desc" class="text-gray-500 text-sm leading-relaxed mb-5"></p>
+                <div id="qv-specs" class="flex flex-wrap items-center gap-3 mb-6 pb-6 border-b border-gray-100"></div>
+                <div class="flex items-center gap-2 mb-6 text-xs text-gray-500">
+                    <i class="ph-fill ph-shield-check text-emerald text-base"></i>
+                    Sourced & quality-checked before shipping to Ethiopia
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="goToQuoteFromModal()" class="quote-btn relative overflow-hidden flex-1 btn-gold text-navy font-bold py-3 rounded-xl text-sm inline-flex items-center justify-center gap-2">
+                        Request Quote <i class="ph ph-arrow-right"></i>
+                    </button>
+                    <button onclick="closeQuickView()" class="px-5 py-3 border-2 border-gray-200 text-gray-500 rounded-xl text-sm font-medium hover:border-navy hover:text-navy transition-colors">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════ WHATSAPP ═══════════════════════ -->
+    <a href="https://wa.me/251911123456" target="_blank" rel="noopener"
+       class="fixed bottom-6 right-6 w-14 h-14 flex items-center justify-center rounded-full text-white z-50 transform hover:scale-110 transition-all duration-300"
+       style="background:#0F9D58; box-shadow: 0 4px 20px rgba(15,157,88,0.4);" aria-label="Chat on WhatsApp">
+        <i class="ph-fill ph-whatsapp-logo text-3xl"></i>
+    </a>
+
+    <!-- ═══════════════════════ SCRIPTS ═══════════════════════ -->
+    <script>
+        // ── Mobile menu ──
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('open');
+        });
+
+        // ── Heart / wishlist toggle ──
+        function toggleHeart(btn) {
+            btn.classList.toggle('liked');
+            const icon = btn.querySelector('i');
+            if (btn.classList.contains('liked')) {
+                icon.classList.remove('ph-heart');
+                icon.classList.add('ph-fill', 'ph-heart');
+                icon.style.color = '#ef4444';
+            } else {
+                icon.classList.remove('ph-fill');
+                icon.classList.add('ph-heart');
+                icon.style.color = '';
+            }
+        }
+
+        // ── Filter state ──
+        let activeCategory = 'all';
+        let activeOrigin   = 'all';
+        let activeSearch   = '';
+
+        function applyFilters() {
+            const cards = document.querySelectorAll('.product-card');
+            let visible = 0;
+
+            cards.forEach(card => {
+                const catMatch    = activeCategory === 'all' || card.dataset.category === activeCategory;
+                const originMatch = activeOrigin   === 'all' || card.dataset.origin   === activeOrigin;
+                const searchMatch = !activeSearch  || card.dataset.name.includes(activeSearch);
+
+                if (catMatch && originMatch && searchMatch) {
+                    card.classList.remove('hidden-card');
+                    visible++;
+                } else {
+                    card.classList.add('hidden-card');
+                }
+            });
+
+            document.getElementById('results-count').textContent =
+                visible + ' product' + (visible !== 1 ? 's' : '');
+            document.getElementById('no-results').style.display = visible === 0 ? 'block' : 'none';
+        }
+
+        function filterCategory(btn, category) {
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            activeCategory = category;
+            applyFilters();
+        }
+
+        function filterOrigin(value) {
+            activeOrigin = value;
+            applyFilters();
+        }
+
+        document.getElementById('search-input').addEventListener('input', e => {
+            activeSearch = e.target.value.toLowerCase().trim();
+            applyFilters();
+        });
+
+        function resetFilters() {
+            activeCategory = 'all';
+            activeOrigin   = 'all';
+            activeSearch   = '';
+            document.getElementById('search-input').value  = '';
+            document.getElementById('origin-filter').value = 'all';
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            document.querySelector('[data-filter="all"]').classList.add('active');
+            applyFilters();
+        }
+
+        // ── Deep-link via URL param: products.html?cat=furniture or product name ──
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const cat = params.get('cat');
+            if (cat) {
+                const btn = document.querySelector(`[data-filter="${cat}"]`);
+                if (btn) filterCategory(btn, cat);
+            }
+            
+            const prodName = params.get('product');
+            if (prodName) {
+                const cards = document.querySelectorAll('.product-card');
+                let foundCard = null;
+                for (const card of cards) {
+                    if (card.dataset.name && card.dataset.name.toLowerCase() === decodeURIComponent(prodName).toLowerCase()) {
+                        foundCard = card;
+                        break;
+                    }
+                }
+                if (foundCard) {
+                    resetFilters();
+                    const searchInput = document.getElementById('search-input');
+                    if (searchInput) {
+                        searchInput.value = foundCard.dataset.name;
+                        activeSearch = foundCard.dataset.name.toLowerCase();
+                        applyFilters();
+                    }
+                    openQuickView(foundCard);
+                }
+            }
+        });
+
+        // ── Ripple effect on quote buttons ──
+        function spawnRipple(btn, evt) {
+            const circle = document.createElement('span');
+            const rect = btn.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            circle.className = 'ripple';
+            circle.style.width = circle.style.height = size + 'px';
+            const x = (evt && evt.clientX ? evt.clientX - rect.left : rect.width / 2) - size / 2;
+            const y = (evt && evt.clientY ? evt.clientY - rect.top : rect.height / 2) - size / 2;
+            circle.style.left = x + 'px';
+            circle.style.top = y + 'px';
+            btn.appendChild(circle);
+            setTimeout(() => circle.remove(), 650);
+        }
+
+        // ── Request Quote → redirect to booking.html with product context ──
+        function goToQuote(btn, evt) {
+            evt = evt || window.event;
+            if (evt) spawnRipple(btn, evt);
+
+            const card = btn.closest('.product-card');
+            let name = '', category = '', origin = '', imgUrl = '';
+            if (card) {
+                const titleEl = card.querySelector('h4');
+                name = titleEl ? titleEl.textContent.trim() : (card.dataset.name || '');
+                category = card.dataset.category || '';
+                origin = card.dataset.origin || '';
+                const imgEl = card.querySelector('img');
+                imgUrl = imgEl ? imgEl.src : '';
+            }
+
+            const params = new URLSearchParams();
+            if (name) params.set('product', name);
+            if (category) params.set('category', category);
+            if (origin) params.set('origin', origin);
+            if (imgUrl) params.set('img', imgUrl);
+            const destination = 'booking.html' + (params.toString() ? '?' + params.toString() : '');
+
+            const overlay = document.getElementById('page-transition');
+            overlay.classList.add('active');
+            setTimeout(() => { window.location.href = destination; }, 420);
+        }
+
+        // ── Allow direct quote click from inside the quick view modal ──
+        let qvActiveCard = null;
+        function goToQuoteFromModal() {
+            if (!qvActiveCard) return closeQuickView();
+            const btn = qvActiveCard.querySelector('.quote-btn');
+            closeQuickView();
+            goToQuote(btn, null);
+        }
+
+        // ── Quick View modal ──
+        function openQuickView(element) {
+            const card = element.classList && element.classList.contains('product-card') ? element : element.closest('.product-card');
+            if (!card) return;
+            qvActiveCard = card;
+
+            const img = card.querySelector('img');
+            const title = card.querySelector('h4')?.textContent.trim() || '';
+            const cat = card.querySelector('.cat-tag')?.textContent.trim() || '';
+            const desc = card.querySelector('p.text-gray-500')?.textContent.trim() || '';
+            const originBadge = card.querySelector('.origin-badge')?.innerHTML || '';
+            const specChips = card.querySelectorAll('.spec-chip');
+
+            document.getElementById('qv-img').src = img ? img.src : '';
+            document.getElementById('qv-img').alt = title;
+            document.getElementById('qv-title').textContent = title;
+            document.getElementById('qv-cat').textContent = cat;
+            document.getElementById('qv-desc').textContent = desc;
+            document.getElementById('qv-origin').innerHTML = originBadge;
+
+            const specsWrap = document.getElementById('qv-specs');
+            specsWrap.innerHTML = '';
+            specChips.forEach(chip => specsWrap.appendChild(chip.cloneNode(true)));
+
+            document.getElementById('quickview-modal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQuickView() {
+            document.getElementById('quickview-modal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeQuickView();
+        });
+
+        // ── Scroll-reveal stagger on product cards ──
+        function setupScrollReveal() {
+            const cards = document.querySelectorAll('.product-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const idx = Array.from(cards).indexOf(entry.target);
+                        const delay = (idx % 4) * 70;
+                        setTimeout(() => entry.target.classList.add('in-view'), delay);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+            cards.forEach(card => {
+                card.classList.add('reveal');
+                observer.observe(card);
+            });
+        }
+        document.addEventListener('DOMContentLoaded', setupScrollReveal);
+
+        // Re-trigger reveal for cards that become visible again after filtering
+        const _origApplyFilters = applyFilters;
+        applyFilters = function() {
+            _origApplyFilters();
+            document.querySelectorAll('.product-card:not(.hidden-card)').forEach(card => {
+                if (!card.classList.contains('in-view')) card.classList.add('in-view');
+            });
+        };
+    </script>
+</body>
+</html>

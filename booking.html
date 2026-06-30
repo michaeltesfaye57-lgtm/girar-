@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Appointment | GIRAR IMPORT</title>
+    <meta name="description" content="Book your premium furniture and electronics consultation with GIRAR Import in Addis Ababa.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Firebase SDKs (compat) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0F172A',
+                            light: '#1E293B',
+                            dark: '#020617'
+                        },
+                        gold: {
+                            DEFAULT: '#C8A24F',
+                            light: '#D4B572',
+                            dark: '#A6833B'
+                        },
+                        charcoal: '#333333',
+                        shell: '#F8F9FA',
+                        cream: '#FAF8F4',
+                        emerald: '#0F9D58'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'premium': '0 10px 40px -10px rgba(15, 23, 42, 0.12)',
+                        'gold': '0 4px 24px -2px rgba(200, 162, 79, 0.45)',
+                        'card': '0 2px 12px rgba(15, 23, 42, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="js/translations.js"></script>
+    <script src="js/lang.js"></script>
+    <link rel="stylesheet" href="css/girar_booking.css">
+</head>
+<body class="antialiased selection:bg-gold selection:text-white flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="w-full z-50 py-4 px-6 lg:px-12 bg-navy text-white border-b border-white/10 shadow-lg">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-gold rounded-sm flex items-center justify-center transform group-hover:rotate-45 transition-transform duration-500">
+                    <span class="font-heading font-bold text-navy text-xl transform group-hover:-rotate-45 transition-transform duration-500">G</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-heading font-bold text-xl tracking-wider leading-none">GIRAR</span>
+                    <span class="text-[10px] tracking-[0.2em] text-gold uppercase font-medium">Import</span>
+                </div>
+            </a>
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="text-sm font-medium hover:text-gold transition-colors flex items-center gap-2">
+                    <i class="ph ph-arrow-left"></i> <span data-i18n="book.navBack">Back to Home</span>
+                </a>
+                <div class="lang-pill">
+                    <button onclick="setLang('en')" data-lang-btn="en" class="lang-active">EN</button>
+                    <button onclick="setLang('am')" data-lang-btn="am">አማ</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow py-12 px-4 sm:px-6 lg:px-12 bg-shell flex items-center justify-center">
+        <div class="max-w-6xl w-full bg-white rounded-3xl shadow-premium overflow-hidden flex flex-col lg:flex-row">
+            
+            <!-- Left Info Panel -->
+            <div class="lg:w-5/12 bg-navy p-10 lg:p-14 text-white relative overflow-hidden flex flex-col justify-between">
+                <!-- Decorative Background Elements -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-gold opacity-10 rounded-full filter blur-3xl transform translate-x-1/3 -translate-y-1/3"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-gold opacity-10 rounded-full filter blur-3xl transform -translate-x-1/3 translate-y-1/3"></div>
+                
+                <div class="relative z-10 mb-12">
+                    <span class="text-gold text-xs font-bold tracking-[0.15em] uppercase mb-4 block">VIP Appointments</span>
+                    <h1 class="font-heading text-3xl lg:text-4xl font-bold mb-6 leading-tight" data-i18n="book.sideTitle">Schedule Your Consultation</h1>
+                    <p class="text-gray-300 text-sm leading-relaxed mb-8" data-i18n="book.sideSub">
+                        Experience the finest premium furniture and electronics sourced directly from Dubai, Turkey, and Europe. Book a personalized session with our importing experts.
+                    </p>
+                </div>
+
+                <div class="relative z-10 space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-gold shrink-0 border border-white/5">
+                            <i class="ph-fill ph-map-pin text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-semibold text-white mb-1">Our Showroom</h4>
+                            <p class="text-gray-400 text-sm">Bole Road, Premium Plaza, 3rd Floor<br>Addis Ababa, Ethiopia</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-gold shrink-0 border border-white/5">
+                            <i class="ph-fill ph-phone text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-semibold text-white mb-1">Contact Details</h4>
+                            <p class="text-gray-400 text-sm">+251 911 123 456<br>info@girarimport.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-gold shrink-0 border border-white/5">
+                            <i class="ph-fill ph-users text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-semibold text-white mb-1">Who We Serve</h4>
+                            <p class="text-gray-400 text-sm">Corporate Teams, Families, Solo/Couples, and VIP Members</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Booking Form Panel -->
+            <div class="lg:w-7/12 p-10 lg:p-14 bg-white relative">
+                <h2 class="font-heading text-2xl font-bold text-navy mb-2">Guest Details</h2>
+                <p class="text-slate-500 text-sm mb-6">Please provide your details below to finalize your booking.</p>
+
+                <!-- Product Preview Banner (shown only when coming from a product page) -->
+                <div id="product-preview" class="hidden mb-6 rounded-2xl border border-gold/30 bg-amber-50 overflow-hidden flex items-center gap-4 p-4 shadow-sm">
+                    <img id="product-preview-img" src="" alt="Selected Product"
+                        class="w-20 h-20 rounded-xl object-cover shrink-0 border border-gold/20 shadow-sm">
+                    <div class="flex-1 min-w-0">
+                        <div class="text-[10px] font-bold uppercase tracking-widest text-gold mb-0.5">You're enquiring about</div>
+                        <div id="product-preview-name" class="font-heading font-bold text-navy text-sm leading-snug line-clamp-2"></div>
+                        <div id="product-preview-meta" class="text-xs text-slate-500 mt-0.5 capitalize"></div>
+                    </div>
+                    <a href="products.html" class="shrink-0 text-slate-400 hover:text-navy transition-colors" title="Change product">
+                        <i class="ph ph-x-circle text-xl"></i>
+                    </a>
+                </div>
+
+                <form id="booking-form" onsubmit="handleBooking(event)">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 mb-4">
+                        <div class="field-wrapper">
+                            <input type="text" id="b-name" placeholder=" " required>
+                            <label for="b-name" data-i18n="book.name">Primary Guest Name</label>
+                        </div>
+                        <div class="field-wrapper">
+                            <input type="email" id="b-email" placeholder=" " required>
+                            <label for="b-email" data-i18n="book.email">Email Address</label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 mb-4">
+                        <div class="field-wrapper">
+                            <input type="tel" id="b-phone" placeholder=" " required>
+                            <label for="b-phone" data-i18n="book.phone">Phone Number</label>
+                        </div>
+                        <div class="field-wrapper">
+                            <select id="b-time" required>
+                                <option value="" disabled selected hidden></option>
+                                <option value="morning">Morning</option>
+                                <option value="noon">Noon</option>
+                                <option value="night">Night</option>
+                            </select>
+                            <label for="b-time">Preferred Time</label>
+                        </div>
+                    </div>
+
+                    <div class="field-wrapper textarea-wrap">
+                        <textarea id="b-notes" rows="3" placeholder=" "></textarea>
+                        <label for="b-notes" data-i18n="book.notes">Special Requests or Products of Interest</label>
+                    </div>
+
+                    <div class="mt-8">
+                        <button type="submit" id="book-btn" class="w-full btn-gold text-navy font-bold text-lg py-4 rounded-xl flex items-center justify-center gap-2 group">
+                            <span id="book-text" data-i18n="book.submit">Confirm Booking</span>
+                            <i class="ph ph-calendar-check text-xl group-hover:scale-110 transition-transform"></i>
+                        </button>
+                    </div>
+
+                    <!-- Success Message -->
+                    <div id="success-msg" class="hidden mt-6 bg-emerald-50 border border-emerald-100 rounded-xl p-4 flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                            <i class="ph-fill ph-check-circle text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-emerald-800 font-bold text-sm" data-i18n="book.success">Booking Submitted Successfully!</h4>
+                            <p class="text-emerald-600 text-xs mt-0.5"><span data-i18n="book.successSub">Your Booking ID:</span> <strong id="booking-id-display" class="font-mono"></strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Error Message -->
+                    <div id="error-msg" class="hidden mt-6 bg-red-50 border border-red-100 rounded-xl p-4 flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+                            <i class="ph-fill ph-warning-circle text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-red-800 font-bold text-sm">Submission Failed</h4>
+                            <p class="text-red-600 text-xs mt-0.5" data-i18n="book.error">Something went wrong. Please check your connection and try again.</p>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6">
+        <div class="max-w-7xl mx-auto px-6 text-center text-slate-500 text-sm">
+            &copy; <script>document.write(new Date().getFullYear())</script> GIRAR IMPORT. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="js/girar_booking.js"></script>
+</body>
+</html>
